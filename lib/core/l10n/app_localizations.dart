@@ -5135,6 +5135,87 @@ class AppLocalizations {
     fr: 'Aucune carte-cadeau trouvée',
     de: 'Keine Geschenkkarten gefunden',
   );
+  String get openAttachment => _t(
+    'Open attachment',
+    'فتح المرفق',
+    nl: 'Bijlage openen',
+    fr: 'Ouvrir la pièce jointe',
+    de: 'Anhang öffnen',
+  );
+  String get exportStatusCompleted => _t(
+    'Completed',
+    'مكتمل',
+    nl: 'Voltooid',
+    fr: 'Terminé',
+    de: 'Abgeschlossen',
+  );
+  String get exportStatusPending => _t(
+    'Pending',
+    'قيد الإنشاء',
+    nl: 'In behandeling',
+    fr: 'En cours',
+    de: 'Ausstehend',
+  );
+  String get exportStatusFailed => _t(
+    'Failed',
+    'فشل',
+    nl: 'Mislukt',
+    fr: 'Échoué',
+    de: 'Fehlgeschlagen',
+  );
+  String exportStatusLabel(String status) {
+    return switch (status.trim().toUpperCase()) {
+      'COMPLETED' => exportStatusCompleted,
+      'PENDING' => exportStatusPending,
+      'FAILED' => exportStatusFailed,
+      _ => status,
+    };
+  }
+  String get giftCardStatusCreated => _t(
+    'Pending payment',
+    'بانتظار الدفع',
+    nl: 'Wacht op betaling',
+    fr: 'Paiement en attente',
+    de: 'Zahlung ausstehend',
+  );
+  String get giftCardStatusActive => _t(
+    'Active',
+    'نشطة',
+    nl: 'Actief',
+    fr: 'Active',
+    de: 'Aktiv',
+  );
+  String get giftCardStatusDepleted => _t(
+    'Used',
+    'مستنفدة',
+    nl: 'Opgebruikt',
+    fr: 'Épuisée',
+    de: 'Aufgebraucht',
+  );
+  String get giftCardStatusVoid => _t(
+    'Void',
+    'ملغاة',
+    nl: 'Ongeldig',
+    fr: 'Annulée',
+    de: 'Storniert',
+  );
+  String get giftCardStatusExpired => _t(
+    'Expired',
+    'منتهية الصلاحية',
+    nl: 'Verlopen',
+    fr: 'Expirée',
+    de: 'Abgelaufen',
+  );
+  String giftCardStatusLabel(String status) {
+    return switch (status.trim().toUpperCase()) {
+      'CREATED' => giftCardStatusCreated,
+      'ACTIVE' => giftCardStatusActive,
+      'DEPLETED' => giftCardStatusDepleted,
+      'VOID' => giftCardStatusVoid,
+      'EXPIRED' => giftCardStatusExpired,
+      _ => status,
+    };
+  }
 }
 
 class _AppLocalizationsDelegate

@@ -107,11 +107,14 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: SelectableText(
-                      issued.code,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: SelectableText(
+                        issued.code,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
                   ),
@@ -175,9 +178,12 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: SelectableText(
-                            detail.code!,
-                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          child: Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: SelectableText(
+                              detail.code!,
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
                           ),
                         ),
                         IconButton(
@@ -190,7 +196,7 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                   ),
                   const SizedBox(height: 12),
                 ],
-                Text('${l.status}: ${detail.status}'),
+                Text('${l.status}: ${l.giftCardStatusLabel(detail.status)}'),
                 Text(
                   '${l.balance}: €${detail.balance} / €${detail.initialAmount}',
                 ),
@@ -321,7 +327,7 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
             tooltip: l.refresh,
           ),
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsetsDirectional.only(end: 12),
             child: FilledButton.icon(
               key: const Key('issue-gift-card-button'),
               onPressed: _showIssueDialog,
@@ -374,7 +380,7 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                           ..._statuses.map(
                             (s) => DropdownMenuItem<String?>(
                               value: s,
-                              child: Text(s),
+                              child: Text(l.giftCardStatusLabel(s)),
                             ),
                           ),
                         ],
@@ -443,16 +449,22 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Row(
+                                          Wrap(
+                                            spacing: 8,
+                                            runSpacing: 6,
+                                            crossAxisAlignment:
+                                                WrapCrossAlignment.center,
                                             children: [
-                                              Text(
-                                                '#${card.id} · ${card.maskedCode}',
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.w700,
-                                                  fontSize: 15,
+                                              Directionality(
+                                                textDirection: TextDirection.ltr,
+                                                child: Text(
+                                                  '#${card.id} · ${card.maskedCode}',
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w700,
+                                                    fontSize: 15,
+                                                  ),
                                                 ),
                                               ),
-                                              const SizedBox(width: 8),
                                               Container(
                                                 padding:
                                                     const EdgeInsets.symmetric(
@@ -467,7 +479,9 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                                                       BorderRadius.circular(6),
                                                 ),
                                                 child: Text(
-                                                  card.status,
+                                                  l.giftCardStatusLabel(
+                                                    card.status,
+                                                  ),
                                                   style: TextStyle(
                                                     fontSize: 11,
                                                     fontWeight: FontWeight.w700,

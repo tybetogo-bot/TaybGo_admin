@@ -606,6 +606,15 @@ class _AttachmentsPanel extends StatelessWidget {
 
   const _AttachmentsPanel({required this.order});
 
+  String _formatByteSize(int bytes) {
+    if (bytes <= 0) return '';
+    if (bytes < 1024) return '$bytes B';
+    final kb = bytes / 1024;
+    if (kb < 1024) return '${kb.toStringAsFixed(kb >= 10 ? 0 : 1)} KB';
+    final mb = kb / 1024;
+    return '${mb.toStringAsFixed(1)} MB';
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -616,65 +625,82 @@ class _AttachmentsPanel extends StatelessWidget {
       child: Column(
         children: order.attachments
             .map(
-              (att) => Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: theme.dividerColor),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      att.isImage
-                          ? Icons.image_outlined
-                          : Icons.picture_as_pdf_outlined,
-                      size: 18,
-                      color: AppColors.primary,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            att.fileName.isEmpty ? att.id : att.fileName,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Text(
-                            att.contentType,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: theme.colorScheme.onSurface.withValues(
-                                alpha: 0.55,
+              (att) {
+                final sizeLabel = _formatByteSize(att.byteSize);
+                final subtitle = [
+                  if (att.contentType.isNotEmpty) att.contentType,
+                  if (sizeLabel.isNotEmpty) sizeLabel,
+                ].join(' · ');
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: theme.dividerColor),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        att.isImage
+                            ? Icons.image_outlined
+                            : (att.isPdf
+                                ? Icons.picture_as_pdf_outlined
+                                : Icons.insert_drive_file_outlined),
+                        size: 18,
+                        color: AppColors.primary,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              att.fileName.isEmpty ? att.id : att.fileName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
-                          ),
-                        ],
+                            if (subtitle.isNotEmpty)
+                              Text(
+                                subtitle,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.55,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
-                    ),
-                    if (att.downloadUrl != null)
-                      IconButton(
-                        tooltip: l.openPdf,
-                        onPressed: () async {
-                          final uri = Uri.tryParse(att.downloadUrl!);
-                          if (uri != null) {
-                            await launchUrl(
-                              uri,
-                              mode: LaunchMode.externalApplication,
-                            );
-                          }
-                        },
-                        icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                      ),
-                  ],
-                ),
-              ),
+                      if (att.downloadUrl != null)
+                        IconButton(
+                          tooltip: att.isPdf ? l.openPdf : l.openAttachment,
+                          onPressed: () async {
+                            final uri = Uri.tryParse(att.downloadUrl!);
+                            final opened = uri != null &&
+                                await launchUrl(
+                                  uri,
+                                  mode: LaunchMode.externalApplication,
+                                );
+                            if (!opened && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(l.failedToOpenPdf),
+                                  backgroundColor: AppColors.error,
+                                ),
+                              );
+                            }
+                          },
+                          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                        ),
+                    ],
+                  ),
+                );
+              },
             )
             .toList(growable: false),
       ),

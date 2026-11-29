@@ -170,7 +170,7 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
           ),
           const SizedBox(width: 4),
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsetsDirectional.only(end: 12),
             child: FilledButton.icon(
               key: const Key('generate-monthly-export-button'),
               onPressed: _generating ? null : _showGenerateDialog,
@@ -342,7 +342,9 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                                 export.restaurantStoreType == 'GENERAL_MARKET';
                             final statusColor = export.isCompleted
                                 ? AppColors.success
-                                : AppColors.warning;
+                                : (export.isFailed
+                                      ? AppColors.error
+                                      : AppColors.warning);
                             return Container(
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
@@ -359,20 +361,21 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Row(
+                                        Wrap(
+                                          spacing: 8,
+                                          runSpacing: 6,
+                                          crossAxisAlignment:
+                                              WrapCrossAlignment.center,
                                           children: [
-                                            Flexible(
-                                              child: Text(
-                                                '${export.restaurantName} (#${export.restaurantId})',
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: const TextStyle(
-                                                  fontSize: 15,
-                                                  fontWeight: FontWeight.w700,
-                                                ),
+                                            Text(
+                                              '${export.restaurantName} (#${export.restaurantId})',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w700,
                                               ),
                                             ),
-                                            const SizedBox(width: 8),
                                             _Tag(
                                               label: isMarket
                                                   ? l.storeTypeGeneralMarket
@@ -381,9 +384,10 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                                                   ? AppColors.info
                                                   : AppColors.primary,
                                             ),
-                                            const SizedBox(width: 6),
                                             _Tag(
-                                              label: export.status,
+                                              label: l.exportStatusLabel(
+                                                export.status,
+                                              ),
                                               color: statusColor,
                                             ),
                                           ],

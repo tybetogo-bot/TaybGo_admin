@@ -84,10 +84,17 @@ void main() {
         'attachments': [
           {
             'id': 'att-1',
-            'file_name': 'list.pdf',
-            'content_type': 'application/pdf',
-            'byte_size': 1234,
+            'original_filename': 'list.pdf',
+            'mime_type': 'application/pdf',
+            'size_bytes': 1234,
             'download_url': 'https://cdn.example.com/signed.pdf',
+          },
+          {
+            'id': 'att-2',
+            'original_filename': 'photo.jpg',
+            'mime_type': 'image/jpeg',
+            'size_bytes': 4096,
+            'download_url': 'https://cdn.example.com/photo.jpg',
           },
         ],
       });
@@ -95,7 +102,16 @@ void main() {
       expect(order.hasGiftCardApplied, isTrue);
       expect(order.hasCashDue, isTrue);
       expect(order.hasCardDue, isFalse);
-      expect(order.attachments.single.downloadUrl, contains('signed.pdf'));
+      expect(order.attachments, hasLength(2));
+      expect(order.attachments[0].fileName, 'list.pdf');
+      expect(order.attachments[0].contentType, 'application/pdf');
+      expect(order.attachments[0].byteSize, 1234);
+      expect(order.attachments[0].isPdf, isTrue);
+      expect(order.attachments[0].isImage, isFalse);
+      expect(order.attachments[0].downloadUrl, contains('signed.pdf'));
+      expect(order.attachments[1].fileName, 'photo.jpg');
+      expect(order.attachments[1].isImage, isTrue);
+      expect(order.attachments[1].byteSize, 4096);
     });
 
     test('normalizes user email and supports long TLDs', () {
@@ -145,7 +161,7 @@ void main() {
                   'status': 'COMPLETED',
                   'file_format': 'PDF',
                   'row_count': 42,
-                  'summary_json': {'gross_sales': '1420.50'},
+                  'summary_json': {'wert_total': '1420.50'},
                   'download_url': 'https://cdn.example.com/oct.pdf',
                 },
               ]),
@@ -229,6 +245,7 @@ void main() {
         storeType: 'GENERAL_MARKET',
       );
       expect(exports.single.restaurantName, 'Market 7');
+      expect(exports.single.grossSalesDisplay, '1420.50');
       expect(requests.last.url.queryParameters['store_type'], 'GENERAL_MARKET');
 
       final gen = await api.generateMonthlyStoreExports(year: 2026, month: 10);
@@ -273,7 +290,7 @@ void main() {
                     'status': 'COMPLETED',
                     'file_format': 'PDF',
                     'row_count': 12,
-                    'summary_json': {'gross_sales': '320.00'},
+                    'summary_json': {'wert_total': '320.00'},
                     'download_url': 'https://cdn.example.com/m7.pdf',
                   },
                 ]),
@@ -298,6 +315,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Market Seven (#7)'), findsOneWidget);
+      expect(find.textContaining('€320.00'), findsOneWidget);
       expect(find.text('Open PDF'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('generate-monthly-export-button')));

@@ -71,6 +71,7 @@ class MonthlyStoreExport {
   }
 
   bool get isCompleted => status == 'COMPLETED';
+  bool get isFailed => status == 'FAILED';
   bool get hasDownload =>
       downloadUrl != null && downloadUrl!.trim().isNotEmpty;
   String get periodLabel =>
@@ -78,6 +79,8 @@ class MonthlyStoreExport {
 
   String? get grossSalesDisplay {
     final raw =
+        summaryJson['wert_total'] ??
+        summaryJson['goods_total'] ??
         summaryJson['gross_sales'] ??
         summaryJson['gross_revenue'] ??
         summaryJson['total_revenue'] ??

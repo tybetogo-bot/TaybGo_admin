@@ -154,15 +154,20 @@ class AdminOrderAttachment {
   factory AdminOrderAttachment.fromJson(Map<String, dynamic> json) {
     return AdminOrderAttachment(
       id: _stringValue(json['id']),
-      fileName: _stringValue(json['file_name']),
-      contentType: _stringValue(json['content_type']),
-      byteSize: _intValue(json['byte_size']),
-      downloadUrl: _nullIfEmpty(json['download_url']),
+      fileName: _stringValue(
+        json['original_filename'] ?? json['file_name'] ?? json['filename'],
+      ),
+      contentType: _stringValue(json['mime_type'] ?? json['content_type']),
+      byteSize: _intValue(json['size_bytes'] ?? json['byte_size']),
+      downloadUrl: _nullIfEmpty(json['download_url'] ?? json['url']),
       downloadUrlExpiresAt: _dateValue(json['download_url_expires_at']),
     );
   }
 
   bool get isImage => contentType.toLowerCase().startsWith('image/');
+  bool get isPdf =>
+      contentType.toLowerCase().contains('pdf') ||
+      fileName.toLowerCase().endsWith('.pdf');
 }
 
 class OrderPerson {

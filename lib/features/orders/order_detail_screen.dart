@@ -168,6 +168,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                       history: _history,
                       loading: _historyLoading,
                     ),
+                    if (order.resolvedChangeRequests.isNotEmpty) ...[
+                      const SizedBox(height: 14),
+                      _ChangeRequestHistoryPanel(order: order),
+                    ],
                   ],
                 );
 
@@ -1042,6 +1046,173 @@ class _HistoryPanel extends StatelessWidget {
             ),
           );
         }).toList(),
+      ),
+    );
+  }
+}
+
+class _ChangeRequestHistoryPanel extends StatelessWidget {
+  final AdminOrder order;
+
+  const _ChangeRequestHistoryPanel({required this.order});
+
+  String _formatItems(List<AdminOrderChangeItemSnapshot> items) {
+    return items.map((item) => '${item.quantity}x ${item.name}').join(', ');
+  }
+
+  ({String label, Color color}) _badgeFor(
+    AdminOrderChangeRequest entry,
+    AppLocalizations l,
+  ) {
+    switch (entry.normalizedStatus) {
+      case 'APPLIED':
+        if (entry.appliedBySellerOverride) {
+          return (
+            label: l.changeRequestStatusSellerOverride,
+            color: AppColors.warning,
+          );
+        }
+        return (
+          label: l.changeRequestStatusAccepted,
+          color: AppColors.success,
+        );
+      case 'DECLINED':
+        return (label: l.changeRequestStatusDeclined, color: AppColors.error);
+      case 'CANCELLED':
+        return (
+          label: l.changeRequestStatusCancelled,
+          color: AppColors.warning,
+        );
+      case 'EXPIRED':
+        return (label: l.changeRequestStatusExpired, color: AppColors.error);
+      case 'PAYMENT_REQUIRED':
+        return (label: l.awaitingCustomerPayment, color: AppColors.warning);
+      default:
+        return (label: l.awaitingCustomerApproval, color: AppColors.warning);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = AppLocalizations.of(context);
+    final entries = order.resolvedChangeRequests;
+
+    return _Panel(
+      title: l.changeRequestHistory,
+      icon: Icons.edit_calendar_outlined,
+      child: Column(
+        key: const Key('admin-change-request-history-panel'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < entries.length; i++) ...[
+            if (i > 0) Divider(height: 22, color: theme.dividerColor),
+            Builder(
+              builder: (context) {
+                final entry = entries[i];
+                final badge = _badgeFor(entry, l);
+                final timestamp =
+                    entry.appliedAt ?? entry.decidedAt ?? entry.createdAt;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        _Pill(label: badge.label, color: badge.color),
+                        if (timestamp != null)
+                          _MutedLine(text: _formatDateTime(timestamp)),
+                      ],
+                    ),
+                    if (entry.previousTotal != null ||
+                        entry.proposedTotal != null) ...[
+                      const SizedBox(height: 8),
+                      _InfoRow(
+                        label: '${l.previousTotal} -> ${l.proposedTotal}',
+                        value:
+                            '${_formatAmount(entry.previousTotal)} -> ${_formatAmount(entry.proposedTotal)}',
+                        emphasized: true,
+                      ),
+                    ],
+                    if (entry.deltaAmount != null)
+                      _InfoRow(
+                        label: l.priceDelta,
+                        value: _formatSignedAmount(entry.deltaAmount),
+                      ),
+                    if (entry.requestedByName != null)
+                      _InfoRow(
+                        label: l.requestedBy,
+                        value: entry.requestedByName!,
+                      ),
+                    if (entry.decidedByName != null)
+                      _InfoRow(
+                        label: l.decidedBy,
+                        value: entry.decidedByName!,
+                      ),
+                    if (entry.reason != null)
+                      _InfoRow(label: l.changeReason, value: entry.reason!),
+                    if (entry.originalItems.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      _MutedLine(
+                        text:
+                            '${l.originalItems}: ${_formatItems(entry.originalItems)}',
+                      ),
+                    ],
+                    if (entry.proposedItems.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        '${l.proposedItems}: ${_formatItems(entry.proposedItems)}',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: theme.colorScheme.onSurface,
+                        ),
+                      ),
+                    ],
+                    if (entry.customerNote != null) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: AppColors.info.withValues(alpha: 0.08),
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusSmall),
+                          border: Border.all(
+                            color: AppColors.info.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l.customerNote,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.info,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              entry.customerNote!,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: theme.colorScheme.onSurface,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
+          ],
+        ],
       ),
     );
   }

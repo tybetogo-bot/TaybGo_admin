@@ -5416,6 +5416,90 @@ class AppLocalizations {
     fr: 'Actions rapides',
     de: 'Schnellaktionen',
   );
+  String get changeRequestHistory => _t(
+    'Change Request History',
+    'سجل تعديلات الطلب',
+    nl: 'Wijzigingsgeschiedenis',
+    fr: 'Historique des modifications',
+    de: 'Änderungsverlauf',
+  );
+  String get changeRequestStatusSellerOverride => _t(
+    'Applied (Seller Override)',
+    'تم التطبيق (تجاوز التاجر)',
+    nl: 'Toegepast (verkoper-override)',
+    fr: 'Appliquée (validation vendeur)',
+    de: 'Angewendet (Händler-Freigabe)',
+  );
+  String get changeRequestStatusAccepted => _t(
+    'Accepted by Customer',
+    'وافق العميل',
+    nl: 'Geaccepteerd door klant',
+    fr: 'Acceptée par le client',
+    de: 'Vom Kunden akzeptiert',
+  );
+  String get changeRequestStatusDeclined => _t(
+    'Declined & Cancelled',
+    'مرفوض وملغي',
+    nl: 'Geweigerd & geannuleerd',
+    fr: 'Refusée & annulée',
+    de: 'Abgelehnt & storniert',
+  );
+  String get changeRequestStatusCancelled => _t(
+    'Discarded (Original Kept)',
+    'تم التجاهل (الإبقاء على الأصلي)',
+    nl: 'Genegeerd (origineel behouden)',
+    fr: 'Annulée (original conservé)',
+    de: 'Verworfen (Original behalten)',
+  );
+  String get changeRequestStatusExpired => _t(
+    'Expired',
+    'منتهي الصلاحية',
+    nl: 'Verlopen',
+    fr: 'Expirée',
+    de: 'Abgelaufen',
+  );
+  String get customerNote => _t(
+    'Customer note',
+    'ملاحظة العميل',
+    nl: 'Klantnotitie',
+    fr: 'Note du client',
+    de: 'Kundennotiz',
+  );
+  String get originalItems => _t(
+    'Original items',
+    'العناصر الأصلية',
+    nl: 'Oorspronkelijke artikelen',
+    fr: 'Articles d\'origine',
+    de: 'Ursprüngliche Artikel',
+  );
+  String get proposedItems => _t(
+    'Updated items',
+    'العناصر المعدّلة',
+    nl: 'Bijgewerkte artikelen',
+    fr: 'Articles mis à jour',
+    de: 'Aktualisierte Artikel',
+  );
+  String get requestedBy => _t(
+    'Requested by',
+    'طُلب بواسطة',
+    nl: 'Aangevraagd door',
+    fr: 'Demandé par',
+    de: 'Angefragt von',
+  );
+  String get decidedBy => _t(
+    'Decided by',
+    'قُرّر بواسطة',
+    nl: 'Besloten door',
+    fr: 'Décidé par',
+    de: 'Entschieden von',
+  );
+  String get appliedAt => _t(
+    'Applied at',
+    'تاريخ التطبيق',
+    nl: 'Toegepast op',
+    fr: 'Appliquée le',
+    de: 'Angewendet am',
+  );
 }
 
 class _AppLocalizationsDelegate

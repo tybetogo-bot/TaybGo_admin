@@ -904,5 +904,109 @@ void main() {
         expect(adminProvider.managementRestaurantsSummaryTotal, 2);
       },
     );
+
+    testWidgets(
+      'OrderDetailScreen renders Change Request History with Seller Override badge, customer note, and item diffs',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 960);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final api = ApiService(
+          client: MockClient((request) async {
+            if (request.url.path == '/api/admin/orders/412/') {
+              return http.Response(
+                jsonEncode({
+                  'id': 412,
+                  'order_type': 'FOOD',
+                  'fulfillment_type': 'DELIVERY',
+                  'payment_type': 'CASH',
+                  'status': 'ACCEPTED',
+                  'is_manual': false,
+                  'is_paid': false,
+                  'total_amount': '19.00',
+                  'cash_amount_due': '19.00',
+                  'items': const [],
+                  'latest_change_request': {
+                    'id': 'cr-ov-1',
+                    'status': 'APPLIED',
+                    'previous_total': '20.00',
+                    'proposed_total': '19.00',
+                    'delta_amount': '-1.00',
+                    'reason': 'Confirmed by phone',
+                    'customer_note': 'Leave at door please',
+                    'applied_by_seller_override': true,
+                    'requested_by_name': 'Market Owner',
+                    'decided_by_name': 'Market Owner',
+                    'original_items': [
+                      {'item_id': 1, 'name': 'Olive Oil 1L', 'quantity': 1},
+                    ],
+                    'proposed_items': [
+                      {'item_id': 2, 'name': 'Olive Oil 750ml', 'quantity': 1},
+                    ],
+                    'applied_at': '2026-12-01T14:30:00Z',
+                  },
+                  'change_request_history': [
+                    {
+                      'id': 'cr-ov-1',
+                      'status': 'APPLIED',
+                      'previous_total': '20.00',
+                      'proposed_total': '19.00',
+                      'delta_amount': '-1.00',
+                      'reason': 'Confirmed by phone',
+                      'customer_note': 'Leave at door please',
+                      'applied_by_seller_override': true,
+                      'requested_by_name': 'Market Owner',
+                      'decided_by_name': 'Market Owner',
+                      'original_items': [
+                        {'item_id': 1, 'name': 'Olive Oil 1L', 'quantity': 1},
+                      ],
+                      'proposed_items': [
+                        {'item_id': 2, 'name': 'Olive Oil 750ml', 'quantity': 1},
+                      ],
+                      'applied_at': '2026-12-01T14:30:00Z',
+                    },
+                  ],
+                }),
+                200,
+              );
+            }
+            if (request.url.path == '/api/admin/orders/412/history/') {
+              return http.Response(
+                jsonEncode({
+                  'count': 1,
+                  'next': null,
+                  'previous': null,
+                  'results': [
+                    {
+                      'status': 'ACCEPTED',
+                      'timestamp': '2026-12-01T14:00:00Z',
+                    },
+                  ],
+                }),
+                200,
+              );
+            }
+            return http.Response('{}', 200);
+          }),
+        );
+
+        await tester.pumpWidget(
+          _wrapWithApp(api, const OrderDetailScreen(orderId: 412)),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const Key('admin-change-request-history-panel')),
+          findsOneWidget,
+        );
+        expect(find.text('Applied (Seller Override)'), findsOneWidget);
+        expect(find.text('Leave at door please'), findsOneWidget);
+        expect(find.textContaining('Olive Oil 1L'), findsOneWidget);
+        expect(find.textContaining('Olive Oil 750ml'), findsOneWidget);
+        expect(find.textContaining('€20.00 -> €19.00'), findsOneWidget);
+      },
+    );
   });
 }

@@ -32,6 +32,8 @@ class AdminOrder {
   final List<AdminOrderAttachment> attachments;
   final bool hasPendingChangeRequest;
   final AdminOrderChangeRequest? pendingChangeRequest;
+  final AdminOrderChangeRequest? latestChangeRequest;
+  final List<AdminOrderChangeRequest> changeRequestHistory;
 
   const AdminOrder({
     required this.id,
@@ -67,6 +69,8 @@ class AdminOrder {
     this.attachments = const [],
     this.hasPendingChangeRequest = false,
     this.pendingChangeRequest,
+    this.latestChangeRequest,
+    this.changeRequestHistory = const [],
   });
 
   factory AdminOrder.fromJson(Map<String, dynamic> json) {
@@ -74,6 +78,16 @@ class AdminOrder {
     final pendingChangeRequest = AdminOrderChangeRequest.fromDynamic(
       json['pending_change_request'],
     );
+    final latestChangeRequest = AdminOrderChangeRequest.fromDynamic(
+      json['latest_change_request'],
+    );
+    final rawHistory = json['change_request_history'];
+    final history = (rawHistory is List)
+        ? rawHistory
+              .map(AdminOrderChangeRequest.fromDynamic)
+              .whereType<AdminOrderChangeRequest>()
+              .toList(growable: false)
+        : const <AdminOrderChangeRequest>[];
     return AdminOrder(
       id: _intValue(json['id']),
       orderType: _stringValue(json['order_type']).toUpperCase(),
@@ -129,6 +143,8 @@ class AdminOrder {
           _boolValue(json['has_pending_change_request']) ??
           (pendingChangeRequest?.isPending ?? false),
       pendingChangeRequest: pendingChangeRequest,
+      latestChangeRequest: latestChangeRequest,
+      changeRequestHistory: history,
     );
   }
 
@@ -148,17 +164,77 @@ class AdminOrder {
   bool get hasActiveChangeRequest =>
       hasPendingChangeRequest || (pendingChangeRequest?.isPending ?? false);
 
+  List<AdminOrderChangeRequest> get resolvedChangeRequests {
+    final activeId = hasActiveChangeRequest ? pendingChangeRequest?.id : null;
+    final list = changeRequestHistory.isNotEmpty
+        ? changeRequestHistory
+        : (latestChangeRequest != null
+              ? [latestChangeRequest!]
+              : const <AdminOrderChangeRequest>[]);
+    if (!hasActiveChangeRequest) return list;
+    return list
+        .where((entry) => entry.id != activeId && !entry.isPending)
+        .toList(growable: false);
+  }
+
   double get totalValue => _decimalValue(totalAmount) ?? 0;
 }
 
+class AdminOrderChangeItemSnapshot {
+  final int? itemId;
+  final String name;
+  final int quantity;
+  final String? unitPrice;
+  final String? lineTotal;
+
+  const AdminOrderChangeItemSnapshot({
+    this.itemId,
+    required this.name,
+    required this.quantity,
+    this.unitPrice,
+    this.lineTotal,
+  });
+
+  factory AdminOrderChangeItemSnapshot.fromJson(Map<String, dynamic> json) {
+    return AdminOrderChangeItemSnapshot(
+      itemId: json['item_id'] == null ? null : _intValue(json['item_id']),
+      name: _nullIfEmpty(json['name'] ?? json['item_name']) ?? 'Item',
+      quantity: _intValue(json['quantity']) == 0 ? 1 : _intValue(json['quantity']),
+      unitPrice: _moneyString(json['unit_price']),
+      lineTotal: _moneyString(json['line_total']),
+    );
+  }
+}
+
+List<AdminOrderChangeItemSnapshot> _parseChangeItems(dynamic rawList) {
+  if (rawList is! List) return const [];
+  return rawList
+      .whereType<Map>()
+      .map(
+        (entry) => AdminOrderChangeItemSnapshot.fromJson(
+          Map<String, dynamic>.from(entry),
+        ),
+      )
+      .toList(growable: false);
+}
+
 class AdminOrderChangeRequest {
-  final int? id;
+  final String? id;
   final String status;
   final DateTime? expiresAt;
   final String? previousTotal;
   final String? proposedTotal;
   final String? deltaAmount;
   final String? reason;
+  final String? customerNote;
+  final bool appliedBySellerOverride;
+  final List<AdminOrderChangeItemSnapshot> originalItems;
+  final List<AdminOrderChangeItemSnapshot> proposedItems;
+  final String? requestedByName;
+  final String? decidedByName;
+  final DateTime? createdAt;
+  final DateTime? decidedAt;
+  final DateTime? appliedAt;
 
   const AdminOrderChangeRequest({
     this.id,
@@ -168,6 +244,15 @@ class AdminOrderChangeRequest {
     this.proposedTotal,
     this.deltaAmount,
     this.reason,
+    this.customerNote,
+    this.appliedBySellerOverride = false,
+    this.originalItems = const [],
+    this.proposedItems = const [],
+    this.requestedByName,
+    this.decidedByName,
+    this.createdAt,
+    this.decidedAt,
+    this.appliedAt,
   });
 
   String get normalizedStatus => status.trim().toUpperCase();
@@ -183,7 +268,7 @@ class AdminOrderChangeRequest {
 
   factory AdminOrderChangeRequest.fromJson(Map<String, dynamic> json) {
     return AdminOrderChangeRequest(
-      id: json['id'] == null ? null : _intValue(json['id']),
+      id: _nullIfEmpty(json['id']),
       status: _nullIfEmpty(json['status'])?.toUpperCase() ?? 'PENDING',
       expiresAt: _dateValue(json['expires_at']),
       previousTotal: _moneyString(
@@ -194,6 +279,16 @@ class AdminOrderChangeRequest {
       ),
       deltaAmount: _moneyString(json['delta_amount'] ?? json['price_difference']),
       reason: _nullIfEmpty(json['reason']),
+      customerNote: _nullIfEmpty(json['customer_note']),
+      appliedBySellerOverride:
+          _boolValue(json['applied_by_seller_override']) ?? false,
+      originalItems: _parseChangeItems(json['original_items']),
+      proposedItems: _parseChangeItems(json['proposed_items']),
+      requestedByName: _nullIfEmpty(json['requested_by_name']),
+      decidedByName: _nullIfEmpty(json['decided_by_name']),
+      createdAt: _dateValue(json['created_at']),
+      decidedAt: _dateValue(json['decided_at']),
+      appliedAt: _dateValue(json['applied_at']),
     );
   }
 }

@@ -40,6 +40,7 @@ class AdminProvider extends ChangeNotifier {
   bool? _managementDriverOnline;
   String? _managementRestaurantSearch;
   String? _managementRestaurantStatus;
+  String? _managementRestaurantStoreType;
 
   int _managementDriversSummaryTotal = 0;
   int _managementDriversSummaryOnline = 0;
@@ -461,6 +462,8 @@ class AdminProvider extends ChangeNotifier {
               id: restaurant.id,
               name: restaurant.name,
               status: restaurant.status,
+              storeType: restaurant.storeType,
+              minOrderAmount: restaurant.minOrderAmount,
               submittedAt: restaurant.createdAt,
             ),
           )
@@ -764,6 +767,7 @@ class AdminProvider extends ChangeNotifier {
   Future<void> fetchManagementRestaurants({
     String? search,
     String? status,
+    String? storeType,
     bool silent = false,
   }) async {
     final requestVersion = ++_managementRestaurantsRequestVersion;
@@ -774,8 +778,12 @@ class AdminProvider extends ChangeNotifier {
     final normalizedStatus = status?.trim().isEmpty == true
         ? null
         : status?.trim().toUpperCase();
+    final normalizedStoreType = storeType?.trim().isEmpty == true
+        ? null
+        : storeType?.trim().toUpperCase();
     _managementRestaurantSearch = normalizedSearch;
     _managementRestaurantStatus = normalizedStatus;
+    _managementRestaurantStoreType = normalizedStoreType;
 
     if (!silent) {
       _managementRestaurantsLoading = true;
@@ -788,10 +796,13 @@ class AdminProvider extends ChangeNotifier {
         countryId: _countryId,
         search: normalizedSearch,
         status: normalizedStatus,
+        storeType: normalizedStoreType,
       );
       if (requestVersion != _managementRestaurantsRequestVersion) return;
       _managementRestaurants = data;
-      if (normalizedSearch == null && normalizedStatus == null) {
+      if (normalizedSearch == null &&
+          normalizedStatus == null &&
+          normalizedStoreType == null) {
         _managementRestaurantsSummaryTotal = data.count;
         _managementRestaurantsSummaryActive = data.results
             .where((restaurant) => restaurant.effectiveStatus == 'ACTIVE')
@@ -836,6 +847,7 @@ class AdminProvider extends ChangeNotifier {
       fetchManagementRestaurants(
         search: _managementRestaurantSearch,
         status: _managementRestaurantStatus,
+        storeType: _managementRestaurantStoreType,
         silent: silent,
       ),
     ]);
@@ -901,6 +913,7 @@ class AdminProvider extends ChangeNotifier {
     required int? countryId,
     String? search,
     String? status,
+    String? storeType,
   }) async {
     var page = 1;
     var current = await _apiService.getAdminRestaurants(
@@ -908,6 +921,7 @@ class AdminProvider extends ChangeNotifier {
       countryId: countryId,
       search: search,
       status: status,
+      storeType: storeType,
     );
     final results = <HomeRestaurant>[];
     final seenIds = <int>{};
@@ -928,6 +942,7 @@ class AdminProvider extends ChangeNotifier {
         countryId: countryId,
         search: search,
         status: status,
+        storeType: storeType,
       );
       final before = results.length;
       append(current.results);
@@ -1543,6 +1558,7 @@ class AdminProvider extends ChangeNotifier {
     await fetchManagementRestaurants(
       search: _managementRestaurantSearch,
       status: _managementRestaurantStatus,
+      storeType: _managementRestaurantStoreType,
       silent: true,
     );
   }
@@ -1623,6 +1639,7 @@ class AdminProvider extends ChangeNotifier {
       await fetchManagementRestaurants(
         search: _managementRestaurantSearch,
         status: _managementRestaurantStatus,
+        storeType: _managementRestaurantStoreType,
         silent: true,
       );
     }

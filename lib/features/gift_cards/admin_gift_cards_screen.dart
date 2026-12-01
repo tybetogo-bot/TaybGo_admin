@@ -6,8 +6,22 @@ import 'package:provider/provider.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/admin_gift_card.dart';
 import '../../core/providers/admin_provider.dart';
+import '../../core/services/api_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+
+String _formatGiftCardError(Object e) =>
+    e is ApiException ? e.message : e.toString();
+
+String _formatGiftCardTimestamp(DateTime dt) {
+  final local = dt.toLocal();
+  final y = local.year.toString().padLeft(4, '0');
+  final m = local.month.toString().padLeft(2, '0');
+  final d = local.day.toString().padLeft(2, '0');
+  final h = local.hour.toString().padLeft(2, '0');
+  final min = local.minute.toString().padLeft(2, '0');
+  return '$y-$m-$d $h:$min';
+}
 
 class AdminGiftCardsScreen extends StatefulWidget {
   final bool showBackButton;
@@ -67,7 +81,7 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
       });
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = e.toString());
+      setState(() => _error = _formatGiftCardError(e));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -161,7 +175,7 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l.failed('$e')),
+          content: Text(l.failed(_formatGiftCardError(e))),
           backgroundColor: AppColors.error,
         ),
       );
@@ -216,6 +230,22 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                   Text('${l.purchasedBy}: ${detail.purchasedBy!.name}'),
                 if (detail.ownedBy != null)
                   Text('${l.ownedBy}: ${detail.ownedBy!.name}'),
+                if (detail.createdAt != null)
+                  Text(
+                    '${l.createdAt}: ${_formatGiftCardTimestamp(detail.createdAt!)}',
+                  ),
+                if (detail.claimedAt != null)
+                  Text(
+                    '${l.claimedAt}: ${_formatGiftCardTimestamp(detail.claimedAt!)}',
+                  ),
+                if (detail.expiresAt != null)
+                  Text(
+                    '${l.expiresAt}: ${_formatGiftCardTimestamp(detail.expiresAt!)}',
+                  ),
+                if (detail.paymentExpiresAt != null)
+                  Text(
+                    '${l.paymentExpiresAt}: ${_formatGiftCardTimestamp(detail.paymentExpiresAt!)}',
+                  ),
                 const SizedBox(height: 14),
                 Text(
                   l.ledgerHistory,
@@ -225,20 +255,60 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                 if (detail.history.isEmpty)
                   Text(l.noHistory)
                 else
-                  ...detail.history.map(
-                    (entry) => Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Row(
+                  ...detail.history.map((entry) {
+                    final reason = entry.metadata['reason']?.toString().trim();
+                    final metaParts = <String>[
+                      if (entry.createdAt != null)
+                        _formatGiftCardTimestamp(entry.createdAt!),
+                      if (entry.orderId != null)
+                        l.orderReference(entry.orderId!),
+                      if (entry.performedBy != null &&
+                          entry.performedBy!.name.trim().isNotEmpty)
+                        '${l.performedBy}: ${entry.performedBy!.name}',
+                      if (reason != null && reason.isNotEmpty)
+                        '${l.reason}: $reason',
+                    ];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(child: Text(entry.label)),
-                          Text(
-                            '€${entry.amount}',
-                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  entry.label,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                '€${entry.amount}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
                           ),
+                          if (metaParts.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Text(
+                                metaParts.join(' · '),
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface
+                                      .withValues(alpha: 0.65),
+                                ),
+                              ),
+                            ),
                         ],
                       ),
-                    ),
-                  ),
+                    );
+                  }),
               ],
             ),
           ),
@@ -311,7 +381,7 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l.failed('$e')),
+          content: Text(l.failed(_formatGiftCardError(e))),
           backgroundColor: AppColors.error,
         ),
       );
@@ -575,6 +645,7 @@ class _IssueGiftCardDialog extends StatefulWidget {
 class _IssueGiftCardDialogState extends State<_IssueGiftCardDialog> {
   final _amountController = TextEditingController(text: '25.00');
   final _ownedByController = TextEditingController();
+  DateTime? _expiresAt;
   String? _error;
   bool _busy = false;
 
@@ -583,6 +654,28 @@ class _IssueGiftCardDialogState extends State<_IssueGiftCardDialog> {
     _amountController.dispose();
     _ownedByController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickExpiryDate() async {
+    final now = DateTime.now();
+    final firstDate = DateTime(now.year, now.month, now.day).add(
+      const Duration(days: 1),
+    );
+    final lastDate = now.add(const Duration(days: 3650));
+    final initial = _expiresAt != null && !_expiresAt!.isBefore(firstDate)
+        ? _expiresAt!
+        : now.add(const Duration(days: 365));
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: firstDate,
+      lastDate: lastDate,
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _expiresAt = DateTime.utc(picked.year, picked.month, picked.day, 23, 59, 59);
+      });
+    }
   }
 
   Future<void> _submit() async {
@@ -612,6 +705,7 @@ class _IssueGiftCardDialogState extends State<_IssueGiftCardDialog> {
             amount: parsed.toStringAsFixed(2),
             currency: 'EUR',
             ownedBy: ownerId,
+            expiresAt: _expiresAt,
           );
       if (!mounted) return;
       Navigator.pop(context, res);
@@ -619,7 +713,7 @@ class _IssueGiftCardDialogState extends State<_IssueGiftCardDialog> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _error = e.toString();
+        _error = _formatGiftCardError(e);
       });
     }
   }
@@ -627,12 +721,16 @@ class _IssueGiftCardDialogState extends State<_IssueGiftCardDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final expiryText = _expiresAt == null
+        ? '${l.expiryDate} (${l.optional})'
+        : '${l.expiryDate}: ${_expiresAt!.year.toString().padLeft(4, '0')}-${_expiresAt!.month.toString().padLeft(2, '0')}-${_expiresAt!.day.toString().padLeft(2, '0')}';
     return AlertDialog(
       title: Text(l.issueGiftCard),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             TextField(
               key: const Key('issue-gift-card-amount'),
@@ -654,6 +752,30 @@ class _IssueGiftCardDialogState extends State<_IssueGiftCardDialog> {
                 labelText: '${l.ownerUserId} (${l.optional})',
                 border: const OutlineInputBorder(),
               ),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('issue-gift-card-expiry'),
+                    onPressed: _busy ? null : _pickExpiryDate,
+                    icon: const Icon(Icons.event_outlined, size: 18),
+                    label: Text(expiryText, overflow: TextOverflow.ellipsis),
+                  ),
+                ),
+                if (_expiresAt != null) ...[
+                  const SizedBox(width: 6),
+                  IconButton(
+                    key: const Key('issue-gift-card-expiry-clear'),
+                    tooltip: l.clearExpiry,
+                    onPressed: _busy
+                        ? null
+                        : () => setState(() => _expiresAt = null),
+                    icon: const Icon(Icons.close_rounded, size: 18),
+                  ),
+                ],
+              ],
             ),
             if (_error != null) ...[
               const SizedBox(height: 10),
@@ -735,7 +857,7 @@ class _AdjustGiftCardDialogState extends State<_AdjustGiftCardDialog> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _error = e.toString();
+        _error = _formatGiftCardError(e);
       });
     }
   }

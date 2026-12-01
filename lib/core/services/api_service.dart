@@ -655,6 +655,7 @@ class ApiService {
     int? page,
     String? search,
     String? status,
+    String? storeType,
     int? countryId,
   }) async {
     final params = <String, String>{};
@@ -664,6 +665,9 @@ class ApiService {
     }
     if (status != null && status.trim().isNotEmpty) {
       params['status'] = status.trim().toUpperCase();
+    }
+    if (storeType != null && storeType.trim().isNotEmpty) {
+      params['store_type'] = storeType.trim().toUpperCase();
     }
     if (countryId != null) params['country_id'] = '$countryId';
 
@@ -1250,6 +1254,8 @@ class ApiService {
     String? search,
     String? status,
     String? orderType,
+    String? fulfillmentType,
+    String? storeType,
     String? from,
     String? to,
     int? customerId,
@@ -1267,6 +1273,12 @@ class ApiService {
     }
     if (orderType != null && orderType.trim().isNotEmpty) {
       params['order_type'] = orderType.trim();
+    }
+    if (fulfillmentType != null && fulfillmentType.trim().isNotEmpty) {
+      params['fulfillment_type'] = fulfillmentType.trim().toUpperCase();
+    }
+    if (storeType != null && storeType.trim().isNotEmpty) {
+      params['store_type'] = storeType.trim().toUpperCase();
     }
     if (from != null && from.trim().isNotEmpty) params['from_'] = from.trim();
     if (to != null && to.trim().isNotEmpty) params['to'] = to.trim();

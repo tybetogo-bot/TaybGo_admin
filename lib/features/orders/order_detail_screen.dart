@@ -784,6 +784,68 @@ class _AttachmentsPanel extends StatelessWidget {
     return '${mb.toStringAsFixed(1)} MB';
   }
 
+  Future<void> _showImagePreview(
+    BuildContext context,
+    AdminOrderAttachment att,
+  ) async {
+    final url = att.downloadUrl;
+    if (url == null) return;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        insetPadding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720, maxHeight: 620),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        att.fileName.isEmpty ? att.id : att.fileName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(dialogContext),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(height: 1),
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: InteractiveViewer(
+                    minScale: 0.5,
+                    maxScale: 4.0,
+                    child: Image.network(
+                      url,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) => const Center(
+                        child: Icon(
+                          Icons.broken_image_outlined,
+                          size: 48,
+                          color: AppColors.error,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -800,6 +862,10 @@ class _AttachmentsPanel extends StatelessWidget {
                   if (att.contentType.isNotEmpty) att.contentType,
                   if (sizeLabel.isNotEmpty) sizeLabel,
                 ].join(' · ');
+                final showInlineImage =
+                    att.isImage &&
+                    att.downloadUrl != null &&
+                    att.downloadUrl!.trim().isNotEmpty;
                 return Container(
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.all(10),
@@ -809,15 +875,41 @@ class _AttachmentsPanel extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(
-                        att.isImage
-                            ? Icons.image_outlined
-                            : (att.isPdf
-                                ? Icons.picture_as_pdf_outlined
-                                : Icons.insert_drive_file_outlined),
-                        size: 18,
-                        color: AppColors.primary,
-                      ),
+                      if (showInlineImage)
+                        InkWell(
+                          key: Key('attachment-image-thumb-${att.id}'),
+                          onTap: () => _showImagePreview(context, att),
+                          borderRadius: BorderRadius.circular(6),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(6),
+                            child: Image.network(
+                              att.downloadUrl!,
+                              width: 48,
+                              height: 48,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => Container(
+                                width: 48,
+                                height: 48,
+                                color: AppColors.primary.withValues(alpha: 0.08),
+                                child: const Icon(
+                                  Icons.image_outlined,
+                                  size: 20,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      else
+                        Icon(
+                          att.isImage
+                              ? Icons.image_outlined
+                              : (att.isPdf
+                                  ? Icons.picture_as_pdf_outlined
+                                  : Icons.insert_drive_file_outlined),
+                          size: 18,
+                          color: AppColors.primary,
+                        ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Column(
@@ -858,7 +950,11 @@ class _AttachmentsPanel extends StatelessWidget {
                             if (!opened && context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(l.failedToOpenPdf),
+                                  content: Text(
+                                    att.isPdf
+                                        ? l.failedToOpenPdf
+                                        : l.failedToOpenAttachment,
+                                  ),
                                   backgroundColor: AppColors.error,
                                 ),
                               );

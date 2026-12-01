@@ -5325,6 +5325,97 @@ class AppLocalizations {
     fr: '$count au total',
     de: '$count gesamt',
   );
+  String get allStores => _t(
+    'All stores',
+    'جميع المتاجر',
+    nl: 'Alle winkels',
+    fr: 'Toutes les boutiques',
+    de: 'Alle Geschäfte',
+  );
+  String get selectStore => _t(
+    'Select store',
+    'اختر متجراً',
+    nl: 'Selecteer winkel',
+    fr: 'Sélectionner une boutique',
+    de: 'Geschäft auswählen',
+  );
+  String get failedToOpenAttachment => _t(
+    'Could not open attachment',
+    'تعذر فتح المرفق',
+    nl: 'Kan bijlage niet openen',
+    fr: "Impossible d'ouvrir la pièce jointe",
+    de: 'Anhang konnte nicht geöffnet werden',
+  );
+  String get claimedAt => _t(
+    'Claimed',
+    'تم الاستلام',
+    nl: 'Geclaimd op',
+    fr: 'Réclamée le',
+    de: 'Eingelöst am',
+  );
+  String get paymentExpiresAt => _t(
+    'Payment expires',
+    'انتهاء صلاحية الدفع',
+    nl: 'Betaling verloopt op',
+    fr: 'Expiration du paiement',
+    de: 'Zahlung läuft ab am',
+  );
+  String get performedBy => _t(
+    'Performed by',
+    'نُفّذ بواسطة',
+    nl: 'Uitgevoerd door',
+    fr: 'Effectué par',
+    de: 'Ausgeführt von',
+  );
+  String orderReference(int id) => _t(
+    'Order #$id',
+    'الطلب #$id',
+    nl: 'Bestelling #$id',
+    fr: 'Commande #$id',
+    de: 'Bestellung #$id',
+  );
+  String get expiryDate => _t(
+    'Expiry date',
+    'تاريخ الانتهاء',
+    nl: 'Vervaldatum',
+    fr: "Date d'expiration",
+    de: 'Ablaufdatum',
+  );
+  String get clearExpiry => _t(
+    'Clear date',
+    'مسح التاريخ',
+    nl: 'Datum wissen',
+    fr: 'Effacer la date',
+    de: 'Datum löschen',
+  );
+  String exportsGeneratedCounts(int created, int skipped, int failed) => _t(
+    'Created $created, skipped $skipped, failed $failed',
+    'تم إنشاء $created، وتخطي $skipped، وفشل $failed',
+    nl: '$created aangemaakt, $skipped overgeslagen, $failed mislukt',
+    fr: '$created créés, $skipped ignorés, $failed échoués',
+    de: '$created erstellt, $skipped übersprungen, $failed fehlgeschlagen',
+  );
+  String get pickup => _t(
+    'Pickup',
+    'استلام من المتجر',
+    nl: 'Afhalen',
+    fr: 'Retrait',
+    de: 'Abholung',
+  );
+  String get allFulfillmentTypes => _t(
+    'All fulfillment',
+    'كل طرق الاستلام',
+    nl: 'Alle afhandeling',
+    fr: 'Tous les modes',
+    de: 'Alle Abwicklungen',
+  );
+  String get quickActions => _t(
+    'Quick actions',
+    'إجراءات سريعة',
+    nl: 'Snelle acties',
+    fr: 'Actions rapides',
+    de: 'Schnellaktionen',
+  );
 }
 
 class _AppLocalizationsDelegate

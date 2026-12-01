@@ -33,6 +33,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
   String _search = '';
   String _status = '';
   String _orderType = '';
+  String _fulfillmentType = '';
+  String _storeType = '';
   bool _searchOpen = false;
   int _countryRevision = 0;
   int _requestVersion = 0;
@@ -223,6 +225,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 760;
+        final itemWidth = compact
+            ? (constraints.maxWidth - 10) / 2
+            : null;
         final type = _filterDropdown(
           label: l.orderType,
           icon: Icons.category_outlined,
@@ -260,22 +265,45 @@ class _OrdersScreenState extends State<OrdersScreen> {
             _fetchOrders(page: 1);
           },
         );
+        final fulfillment = _filterDropdown(
+          fieldKey: const Key('orders-fulfillment-filter'),
+          label: l.fulfillment,
+          icon: Icons.local_shipping_outlined,
+          value: _fulfillmentType,
+          items: {
+            '': l.allFulfillmentTypes,
+            'DELIVERY': l.delivery,
+            'PICKUP': l.pickup,
+          },
+          onChanged: (value) {
+            setState(() => _fulfillmentType = value ?? '');
+            _fetchOrders(page: 1);
+          },
+        );
+        final storeType = _filterDropdown(
+          fieldKey: const Key('orders-store-type-filter'),
+          label: l.storeType,
+          icon: Icons.storefront_outlined,
+          value: _storeType,
+          items: {
+            '': l.allStoreTypes,
+            'RESTAURANT': l.storeTypeRestaurant,
+            'GENERAL_MARKET': l.storeTypeGeneralMarket,
+          },
+          onChanged: (value) {
+            setState(() => _storeType = value ?? '');
+            _fetchOrders(page: 1);
+          },
+        );
 
-        if (compact) {
-          return Row(
-            children: [
-              Expanded(child: type),
-              const SizedBox(width: 10),
-              Expanded(child: status),
-            ],
-          );
-        }
-
-        return Row(
+        return Wrap(
+          spacing: compact ? 10 : 12,
+          runSpacing: 10,
           children: [
-            SizedBox(width: 210, child: type),
-            const SizedBox(width: 12),
-            SizedBox(width: 240, child: status),
+            SizedBox(width: itemWidth ?? 190, child: type),
+            SizedBox(width: itemWidth ?? 215, child: status),
+            SizedBox(width: itemWidth ?? 190, child: fulfillment),
+            SizedBox(width: itemWidth ?? 200, child: storeType),
           ],
         );
       },
@@ -283,6 +311,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
   }
 
   Widget _filterDropdown({
+    Key? fieldKey,
     required String label,
     required IconData icon,
     required String value,
@@ -290,6 +319,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     required ValueChanged<String?> onChanged,
   }) {
     return DropdownButtonFormField<String>(
+      key: fieldKey,
       initialValue: value,
       isExpanded: true,
       decoration: InputDecoration(
@@ -376,12 +406,18 @@ class _OrdersScreenState extends State<OrdersScreen> {
             search: _search,
             status: _status,
             orderType: _orderType,
+            fulfillmentType: _fulfillmentType,
+            storeType: _storeType,
           );
       if (!mounted) return;
       if (requestVersion != _requestVersion) return;
+      final filteredOrders = _applyClientFilters(result.results);
       setState(() {
-        _orders = result.results;
-        _total = result.count;
+        _orders = filteredOrders;
+        _total = (_fulfillmentType.isNotEmpty || _storeType.isNotEmpty) &&
+                result.results.length != filteredOrders.length
+            ? filteredOrders.length
+            : result.count;
         _next = result.next;
         _previous = result.previous;
         _page = page ?? _page;
@@ -422,6 +458,25 @@ class _OrdersScreenState extends State<OrdersScreen> {
     _searchController.clear();
     setState(() => _search = '');
     _fetchOrders(page: 1);
+  }
+
+  List<AdminOrder> _applyClientFilters(List<AdminOrder> raw) {
+    if (_fulfillmentType.isEmpty && _storeType.isEmpty) {
+      return raw;
+    }
+    return raw.where((order) {
+      if (_fulfillmentType == 'PICKUP' && !order.isPickup) return false;
+      if (_fulfillmentType == 'DELIVERY' && order.isPickup) return false;
+      if (_storeType.isNotEmpty) {
+        final rawStoreType = order.restaurant?.storeType?.trim().toUpperCase();
+        if (rawStoreType != null &&
+            rawStoreType.isNotEmpty &&
+            rawStoreType != _storeType) {
+          return false;
+        }
+      }
+      return true;
+    }).toList(growable: false);
   }
 }
 

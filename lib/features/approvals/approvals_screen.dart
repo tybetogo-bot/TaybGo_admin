@@ -497,7 +497,7 @@ class _RestaurantsTab extends StatelessWidget {
             crossAxisCount: 2,
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
-            mainAxisExtent: 170,
+            mainAxisExtent: 215,
           ),
           itemCount: restaurants.length,
           itemBuilder: (_, i) => _RestaurantCard(
@@ -629,6 +629,56 @@ class _RestaurantCardState extends State<_RestaurantCard> {
                 ),
               ],
             ),
+            if (restaurant.isGeneralMarket || restaurant.minOrderValue > 0.009) ...[
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  if (restaurant.isGeneralMarket)
+                    Container(
+                      key: Key('pending-restaurant-store-type-${restaurant.id}'),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        l.storeTypeGeneralMarket,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                  if (restaurant.minOrderValue > 0.009)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.info.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        l.minOrderLabel(
+                          '€${restaurant.minOrderValue.toStringAsFixed(2)}',
+                        ),
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.info,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
             const SizedBox(height: 16),
 
             // Actions

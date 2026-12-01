@@ -4,8 +4,10 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/app_localizations.dart';
+import '../../core/models/home_response.dart';
 import '../../core/models/monthly_store_export.dart';
 import '../../core/providers/admin_provider.dart';
+import '../../core/services/api_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 
@@ -24,12 +26,12 @@ class MonthlyExportsScreen extends StatefulWidget {
 }
 
 class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
-  final TextEditingController _restaurantIdController = TextEditingController();
-
   List<MonthlyStoreExport> _exports = const [];
+  List<HomeRestaurant> _stores = const [];
   bool _loading = false;
   bool _generating = false;
   String? _error;
+  int? _selectedRestaurantId;
   int? _selectedYear;
   int? _selectedMonth;
   String? _selectedStoreType;
@@ -41,22 +43,79 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialRestaurantId != null) {
-      _restaurantIdController.text = '${widget.initialRestaurantId}';
+    _selectedRestaurantId = widget.initialRestaurantId;
+    Future.microtask(() {
+      _loadStores();
+      _load();
+    });
+  }
+
+  String _formatError(Object e) => e is ApiException ? e.message : e.toString();
+
+  int _asSummaryInt(dynamic value) {
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '') ?? 0;
+  }
+
+  Future<void> _loadStores() async {
+    try {
+      final admin = context.read<AdminProvider>();
+      final cached = admin.managementRestaurants;
+      if (cached.isNotEmpty) {
+        if (!mounted) return;
+        setState(() => _stores = cached);
+        return;
+      }
+
+      final collected = <HomeRestaurant>[];
+      final seen = <int>{};
+      var page = 1;
+      while (page <= 10) {
+        final res = await admin.apiService.getAdminRestaurants(page: page);
+        if (!mounted) return;
+        for (final store in res.results) {
+          if (seen.add(store.id)) {
+            collected.add(store);
+          }
+        }
+        if (res.next == null || res.results.isEmpty) break;
+        page += 1;
+      }
+      if (!mounted) return;
+      setState(() => _stores = collected);
+    } catch (_) {
+      // Optional store list failure should not block viewing exports.
     }
-    Future.microtask(_load);
   }
 
-  @override
-  void dispose() {
-    _restaurantIdController.dispose();
-    super.dispose();
-  }
-
-  int? get _parsedRestaurantId {
-    final text = _restaurantIdController.text.trim();
-    if (text.isEmpty) return null;
-    return int.tryParse(text);
+  List<DropdownMenuItem<int?>> _storeDropdownItems(
+    AppLocalizations l,
+    int? selectedId,
+  ) {
+    final items = <DropdownMenuItem<int?>>[
+      DropdownMenuItem<int?>(
+        value: null,
+        child: Text(l.allStores, overflow: TextOverflow.ellipsis),
+      ),
+      ..._stores.map(
+        (store) => DropdownMenuItem<int?>(
+          value: store.id,
+          child: Text(
+            '#${store.id} · ${store.name}',
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ),
+    ];
+    if (selectedId != null && !_stores.any((store) => store.id == selectedId)) {
+      items.add(
+        DropdownMenuItem<int?>(
+          value: selectedId,
+          child: Text('#$selectedId', overflow: TextOverflow.ellipsis),
+        ),
+      );
+    }
+    return items;
   }
 
   Future<void> _load({int? page}) async {
@@ -68,7 +127,7 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
     try {
       final api = context.read<AdminProvider>().apiService;
       final res = await api.getMonthlyStoreExportsPage(
-        restaurantId: _parsedRestaurantId,
+        restaurantId: _selectedRestaurantId,
         year: _selectedYear,
         month: _selectedMonth,
         storeType: _selectedStoreType,
@@ -84,16 +143,62 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
       });
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = e.toString());
+      setState(() => _error = _formatError(e));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
   }
 
+  bool _needsRefresh(MonthlyStoreExport export) {
+    final url = export.downloadUrl;
+    if (url == null || url.trim().isEmpty) return true;
+    final expiresAt = export.downloadUrlExpiresAt;
+    if (expiresAt == null) return false;
+    return !expiresAt.toUtc().isAfter(
+      DateTime.now().toUtc().add(const Duration(seconds: 30)),
+    );
+  }
+
   Future<void> _openPdf(MonthlyStoreExport export) async {
     final l = AppLocalizations.of(context);
-    final url = export.downloadUrl;
-    if (url == null || url.trim().isEmpty) return;
+    var target = export;
+    if (_needsRefresh(target)) {
+      try {
+        final api = context.read<AdminProvider>().apiService;
+        final refreshedPage = await api.getMonthlyStoreExportsPage(
+          restaurantId: export.restaurantId,
+          year: export.year,
+          month: export.month,
+          page: 1,
+        );
+        if (!mounted) return;
+        for (final candidate in refreshedPage.results) {
+          if (candidate.id == export.id) {
+            target = candidate;
+            setState(() {
+              _exports = _exports
+                  .map((e) => e.id == candidate.id ? candidate : e)
+                  .toList(growable: false);
+            });
+            break;
+          }
+        }
+      } catch (_) {
+        // Fall through to launch check / snackbar below.
+      }
+    }
+
+    final url = target.downloadUrl;
+    if (url == null || url.trim().isEmpty) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l.failedToOpenPdf),
+          backgroundColor: AppColors.error,
+        ),
+      );
+      return;
+    }
     final uri = Uri.tryParse(url);
     if (uri == null || !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (!mounted) return;
@@ -116,15 +221,13 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
       builder: (_) => _GenerateExportsDialog(
         initialYear: _selectedYear ?? prevMonth.year,
         initialMonth: _selectedMonth ?? prevMonth.month,
-        initialRestaurantIdText: _restaurantIdController.text.trim(),
+        initialRestaurantId: _selectedRestaurantId,
+        stores: _stores,
         maxYear: now.year,
       ),
     );
 
     if (options == null || !mounted) return;
-    final restId = options.restaurantIdText.isEmpty
-        ? null
-        : int.tryParse(options.restaurantIdText);
 
     setState(() => _generating = true);
     try {
@@ -132,13 +235,20 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
       final res = await api.generateMonthlyStoreExports(
         year: options.year,
         month: options.month,
-        restaurantId: restId,
+        restaurantId: options.restaurantId,
         force: options.force,
       );
       if (!mounted) return;
+      final summary = res.batchSummary;
       final summaryText = res.singleExport != null
           ? '${res.singleExport!.restaurantName} (${res.singleExport!.periodLabel})'
-          : l.monthlyExportsGeneratedSummary;
+          : (summary != null
+                ? l.exportsGeneratedCounts(
+                    _asSummaryInt(summary['created']),
+                    _asSummaryInt(summary['skipped']),
+                    _asSummaryInt(summary['failed']),
+                  )
+                : l.monthlyExportsGeneratedSummary);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(summaryText),
@@ -150,7 +260,7 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l.failed('$e')),
+          content: Text(l.failed(_formatError(e))),
           backgroundColor: AppColors.error,
         ),
       );
@@ -215,16 +325,21 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     SizedBox(
-                      width: 150,
-                      child: TextField(
-                        controller: _restaurantIdController,
-                        keyboardType: TextInputType.number,
+                      width: 240,
+                      child: DropdownButtonFormField<int?>(
+                        key: const Key('exports-store-picker'),
+                        isExpanded: true,
+                        initialValue: _selectedRestaurantId,
                         decoration: InputDecoration(
-                          labelText: l.storeId,
+                          labelText: l.selectStore,
                           isDense: true,
                           border: const OutlineInputBorder(),
                         ),
-                        onSubmitted: (_) => _load(page: 1),
+                        items: _storeDropdownItems(l, _selectedRestaurantId),
+                        onChanged: (v) {
+                          setState(() => _selectedRestaurantId = v);
+                          _load(page: 1);
+                        },
                       ),
                     ),
                     SizedBox(
@@ -468,13 +583,13 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
 class _GenerateExportsOptions {
   final int year;
   final int month;
-  final String restaurantIdText;
+  final int? restaurantId;
   final bool force;
 
   const _GenerateExportsOptions({
     required this.year,
     required this.month,
-    required this.restaurantIdText,
+    required this.restaurantId,
     required this.force,
   });
 }
@@ -482,13 +597,15 @@ class _GenerateExportsOptions {
 class _GenerateExportsDialog extends StatefulWidget {
   final int initialYear;
   final int initialMonth;
-  final String initialRestaurantIdText;
+  final int? initialRestaurantId;
+  final List<HomeRestaurant> stores;
   final int maxYear;
 
   const _GenerateExportsDialog({
     required this.initialYear,
     required this.initialMonth,
-    required this.initialRestaurantIdText,
+    required this.initialRestaurantId,
+    required this.stores,
     required this.maxYear,
   });
 
@@ -499,21 +616,44 @@ class _GenerateExportsDialog extends StatefulWidget {
 class _GenerateExportsDialogState extends State<_GenerateExportsDialog> {
   late int _year;
   late int _month;
+  int? _restaurantId;
   bool _force = false;
-  late final TextEditingController _restController;
 
   @override
   void initState() {
     super.initState();
     _year = widget.initialYear;
     _month = widget.initialMonth;
-    _restController = TextEditingController(text: widget.initialRestaurantIdText);
+    _restaurantId = widget.initialRestaurantId;
   }
 
-  @override
-  void dispose() {
-    _restController.dispose();
-    super.dispose();
+  List<DropdownMenuItem<int?>> _buildStoreItems(AppLocalizations l) {
+    final items = <DropdownMenuItem<int?>>[
+      DropdownMenuItem<int?>(
+        value: null,
+        child: Text(l.allStores, overflow: TextOverflow.ellipsis),
+      ),
+      ...widget.stores.map(
+        (store) => DropdownMenuItem<int?>(
+          value: store.id,
+          child: Text(
+            '#${store.id} · ${store.name}',
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ),
+    ];
+    final current = _restaurantId;
+    if (current != null &&
+        !widget.stores.any((store) => store.id == current)) {
+      items.add(
+        DropdownMenuItem<int?>(
+          value: current,
+          child: Text('#$current', overflow: TextOverflow.ellipsis),
+        ),
+      );
+    }
+    return items;
   }
 
   @override
@@ -563,13 +703,15 @@ class _GenerateExportsDialogState extends State<_GenerateExportsDialog> {
               ],
             ),
             const SizedBox(height: 12),
-            TextField(
-              controller: _restController,
-              keyboardType: TextInputType.number,
+            DropdownButtonFormField<int?>(
+              key: const Key('generate-exports-store-picker'),
+              isExpanded: true,
+              initialValue: _restaurantId,
               decoration: InputDecoration(
-                labelText: '${l.storeId} (${l.optional})',
-                hintText: l.allStoresIfBlank,
+                labelText: '${l.selectStore} (${l.optional})',
               ),
+              items: _buildStoreItems(l),
+              onChanged: (v) => setState(() => _restaurantId = v),
             ),
             const SizedBox(height: 8),
             SwitchListTile(
@@ -593,7 +735,7 @@ class _GenerateExportsDialogState extends State<_GenerateExportsDialog> {
             _GenerateExportsOptions(
               year: _year,
               month: _month,
-              restaurantIdText: _restController.text.trim(),
+              restaurantId: _restaurantId,
               force: _force,
             ),
           ),

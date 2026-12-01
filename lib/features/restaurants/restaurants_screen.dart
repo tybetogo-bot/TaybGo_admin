@@ -72,6 +72,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
     return context.read<AdminProvider>().fetchManagementRestaurants(
       search: search,
       status: _serverStatus,
+      storeType: _selectedStoreType,
     );
   }
 
@@ -339,6 +340,7 @@ class _RestaurantsScreenState extends State<RestaurantsScreen> {
                               _selectedStoreType =
                                   value == '_all' ? null : value;
                             });
+                            _loadRestaurants();
                           },
                         ),
                         if (widget.showSearchToolbar

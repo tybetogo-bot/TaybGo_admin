@@ -169,8 +169,9 @@ class _CreateRestaurantScreenState extends State<CreateRestaurantScreen> {
                   errorText: _error('user.phone'),
                 ),
                 ManagedTextField(
+                  key: const Key('restaurant-owner-email'),
                   controller: _ownerEmail,
-                  label: '${l.email} (${l.optional})',
+                  label: l.email,
                   icon: Icons.alternate_email_rounded,
                   keyboardType: TextInputType.emailAddress,
                   errorText: _error('user.email'),

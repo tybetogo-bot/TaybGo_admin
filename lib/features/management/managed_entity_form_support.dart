@@ -30,6 +30,7 @@ class ManagedEntityValidation {
 
     require('user.name', name);
     require('user.phone', phone);
+    require('user.email', email);
     require('address.label', label);
     require('address.lat', latitude);
     require('address.lng', longitude);
@@ -40,7 +41,7 @@ class ManagedEntityValidation {
     if (phone.trim().isNotEmpty && !_phonePattern.hasMatch(phone.trim())) {
       errors['user.phone'] = invalidPhoneMessage;
     }
-    if (email.trim().isNotEmpty && !_emailPattern.hasMatch(email.trim())) {
+    if (email.trim().isNotEmpty && !isValidEmail(email)) {
       errors['user.email'] = invalidEmailMessage;
     }
 
@@ -55,6 +56,11 @@ class ManagedEntityValidation {
     }
 
     return errors;
+  }
+
+  static bool isValidEmail(String value) {
+    final text = value.trim();
+    return text.isNotEmpty && _emailPattern.hasMatch(text);
   }
 
   static bool isHttpUrl(String value) {

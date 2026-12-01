@@ -25,6 +25,10 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
   bool _loading = false;
   String? _error;
   String? _selectedStatus;
+  int _page = 1;
+  int _totalCount = 0;
+  bool _hasNext = false;
+  bool _hasPrevious = false;
 
   static const _statuses = ['CREATED', 'ACTIVE', 'DEPLETED', 'VOID', 'EXPIRED'];
 
@@ -40,19 +44,27 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
     super.dispose();
   }
 
-  Future<void> _load() async {
+  Future<void> _load({int? page}) async {
+    final targetPage = page ?? _page;
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
       final api = context.read<AdminProvider>().apiService;
-      final list = await api.getAdminGiftCards(
+      final res = await api.getAdminGiftCardsPage(
         search: _searchController.text,
         status: _selectedStatus,
+        page: targetPage,
       );
       if (!mounted) return;
-      setState(() => _cards = list);
+      setState(() {
+        _cards = res.results;
+        _page = targetPage;
+        _totalCount = res.count;
+        _hasNext = res.hasNext;
+        _hasPrevious = res.hasPrevious || targetPage > 1;
+      });
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = e.toString());
@@ -136,7 +148,7 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
         ],
       ),
     );
-    await _load();
+    await _load(page: 1);
   }
 
   Future<void> _showCardDetail(AdminGiftCard summary) async {
@@ -356,10 +368,22 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                         decoration: InputDecoration(
                           labelText: l.searchGiftCardsHint,
                           prefixIcon: const Icon(Icons.search, size: 18),
+                          suffixIcon: _searchController.text.isEmpty
+                              ? null
+                              : IconButton(
+                                  icon: const Icon(Icons.close, size: 18),
+                                  tooltip: l.clear,
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() {});
+                                    _load(page: 1);
+                                  },
+                                ),
                           isDense: true,
                           border: const OutlineInputBorder(),
                         ),
-                        onSubmitted: (_) => _load(),
+                        onChanged: (_) => setState(() {}),
+                        onSubmitted: (_) => _load(page: 1),
                       ),
                     ),
                     SizedBox(
@@ -386,7 +410,7 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                         ],
                         onChanged: (v) {
                           setState(() => _selectedStatus = v);
-                          _load();
+                          _load(page: 1);
                         },
                       ),
                     ),
@@ -513,6 +537,19 @@ class _AdminGiftCardsScreenState extends State<AdminGiftCardsScreen> {
                           },
                         ),
                 ),
+                if (_totalCount > _cards.length ||
+                    _hasNext ||
+                    _hasPrevious ||
+                    _page > 1)
+                  _GiftCardsPaginationBar(
+                    page: _page,
+                    totalCount: _totalCount,
+                    hasNext: _hasNext,
+                    hasPrevious: _hasPrevious,
+                    loading: _loading,
+                    onPrevious: () => _load(page: _page - 1),
+                    onNext: () => _load(page: _page + 1),
+                  ),
               ],
             ),
           ),
@@ -809,6 +846,63 @@ class _VoidGiftCardDialogState extends State<_VoidGiftCardDialog> {
           child: Text(l.voidGiftCard),
         ),
       ],
+    );
+  }
+}
+
+class _GiftCardsPaginationBar extends StatelessWidget {
+  final int page;
+  final int totalCount;
+  final bool hasNext;
+  final bool hasPrevious;
+  final bool loading;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
+
+  const _GiftCardsPaginationBar({
+    required this.page,
+    required this.totalCount,
+    required this.hasNext,
+    required this.hasPrevious,
+    required this.loading,
+    required this.onPrevious,
+    required this.onNext,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = AppLocalizations.of(context);
+    return Container(
+      height: 52,
+      margin: const EdgeInsets.only(top: 8),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: theme.dividerColor)),
+      ),
+      child: Row(
+        children: [
+          Text(
+            '${l.pageNumber(page)} · ${l.totalResults(totalCount)}',
+            style: TextStyle(
+              fontSize: 12,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+            ),
+          ),
+          const Spacer(),
+          IconButton(
+            key: const Key('gift-cards-prev-page'),
+            onPressed: hasPrevious && !loading ? onPrevious : null,
+            icon: const Icon(Icons.chevron_left_rounded),
+            tooltip: l.previousPage,
+          ),
+          IconButton(
+            key: const Key('gift-cards-next-page'),
+            onPressed: hasNext && !loading ? onNext : null,
+            icon: const Icon(Icons.chevron_right_rounded),
+            tooltip: l.nextPage,
+          ),
+        ],
+      ),
     );
   }
 }

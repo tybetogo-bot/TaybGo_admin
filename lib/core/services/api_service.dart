@@ -755,13 +755,64 @@ class ApiService {
     );
   }
 
+  PaginatedResponse<T> _parsePaginatedPayload<T>(
+    dynamic decoded,
+    T Function(Map<String, dynamic>) fromJson,
+  ) {
+    if (decoded is Map) {
+      final map = Map<String, dynamic>.from(decoded);
+      final rawItems = map['results'] as List<dynamic>? ?? const [];
+      final items = rawItems
+          .whereType<Map>()
+          .map((e) => fromJson(Map<String, dynamic>.from(e)))
+          .toList(growable: false);
+      final rawCount = map['count'];
+      final count = rawCount is num
+          ? rawCount.toInt()
+          : int.tryParse(rawCount?.toString() ?? '') ?? items.length;
+      final nextRaw = map['next']?.toString().trim();
+      final prevRaw = map['previous']?.toString().trim();
+      return PaginatedResponse<T>(
+        count: count,
+        next: (nextRaw == null || nextRaw.isEmpty) ? null : nextRaw,
+        previous: (prevRaw == null || prevRaw.isEmpty) ? null : prevRaw,
+        results: items,
+        rawResponse: map,
+      );
+    }
+    if (decoded is List) {
+      final items = decoded
+          .whereType<Map>()
+          .map((e) => fromJson(Map<String, dynamic>.from(e)))
+          .toList(growable: false);
+      return PaginatedResponse<T>(count: items.length, results: items);
+    }
+    return PaginatedResponse<T>(count: 0, results: const []);
+  }
+
+  Future<List<T>> _collectAllPages<T>(
+    Future<PaginatedResponse<T>> Function(int page) fetchPage,
+  ) async {
+    final all = <T>[];
+    var page = 1;
+    while (page <= 50) {
+      final pageData = await fetchPage(page);
+      if (pageData.results.isEmpty) break;
+      all.addAll(pageData.results);
+      if (!pageData.hasNext) break;
+      page++;
+    }
+    return List<T>.unmodifiable(all);
+  }
+
   // ─── Monthly PDF Exports ──────────────────────────────────────
 
-  Future<List<MonthlyStoreExport>> getMonthlyStoreExports({
+  Future<PaginatedResponse<MonthlyStoreExport>> getMonthlyStoreExportsPage({
     int? restaurantId,
     int? year,
     int? month,
     String? storeType,
+    int page = 1,
   }) async {
     final params = <String, String>{};
     if (restaurantId != null) params['restaurant_id'] = '$restaurantId';
@@ -770,6 +821,7 @@ class ApiService {
     if (storeType != null && storeType.trim().isNotEmpty) {
       params['store_type'] = storeType.trim().toUpperCase();
     }
+    if (page > 1) params['page'] = '$page';
 
     final uri = Uri.parse(
       '$baseUrl/api/admin/exports/monthly/',
@@ -777,23 +829,32 @@ class ApiService {
     final response = await _client.get(uri, headers: _headers);
 
     if (response.statusCode == 200) {
-      final decoded = jsonDecode(response.body);
-      final items = decoded is List
-          ? decoded
-          : decoded is Map
-          ? decoded['results'] as List? ?? const []
-          : const [];
-      return items
-          .whereType<Map>()
-          .map(
-            (e) => MonthlyStoreExport.fromJson(Map<String, dynamic>.from(e)),
-          )
-          .toList(growable: false);
+      return _parsePaginatedPayload(
+        jsonDecode(response.body),
+        MonthlyStoreExport.fromJson,
+      );
     }
     if (response.statusCode == 401) _throwUnauthorized();
     throw _apiException(
       response,
       fallbackMessage: 'Failed to load monthly exports',
+    );
+  }
+
+  Future<List<MonthlyStoreExport>> getMonthlyStoreExports({
+    int? restaurantId,
+    int? year,
+    int? month,
+    String? storeType,
+  }) {
+    return _collectAllPages(
+      (page) => getMonthlyStoreExportsPage(
+        restaurantId: restaurantId,
+        year: year,
+        month: month,
+        storeType: storeType,
+        page: page,
+      ),
     );
   }
 
@@ -832,9 +893,10 @@ class ApiService {
 
   // ─── Gift Cards Admin ─────────────────────────────────────────
 
-  Future<List<AdminGiftCard>> getAdminGiftCards({
+  Future<PaginatedResponse<AdminGiftCard>> getAdminGiftCardsPage({
     String? search,
     String? status,
+    int page = 1,
   }) async {
     final params = <String, String>{};
     if (search != null && search.trim().isNotEmpty) {
@@ -843,6 +905,7 @@ class ApiService {
     if (status != null && status.trim().isNotEmpty) {
       params['status'] = status.trim().toUpperCase();
     }
+    if (page > 1) params['page'] = '$page';
 
     final uri = Uri.parse(
       '$baseUrl/api/admin/gift-cards/',
@@ -850,21 +913,25 @@ class ApiService {
     final response = await _client.get(uri, headers: _headers);
 
     if (response.statusCode == 200) {
-      final decoded = jsonDecode(response.body);
-      final items = decoded is List
-          ? decoded
-          : decoded is Map
-          ? decoded['results'] as List? ?? const []
-          : const [];
-      return items
-          .whereType<Map>()
-          .map((e) => AdminGiftCard.fromJson(Map<String, dynamic>.from(e)))
-          .toList(growable: false);
+      return _parsePaginatedPayload(
+        jsonDecode(response.body),
+        AdminGiftCard.fromJson,
+      );
     }
     if (response.statusCode == 401) _throwUnauthorized();
     throw _apiException(
       response,
       fallbackMessage: 'Failed to load gift cards',
+    );
+  }
+
+  Future<List<AdminGiftCard>> getAdminGiftCards({
+    String? search,
+    String? status,
+  }) {
+    return _collectAllPages(
+      (page) =>
+          getAdminGiftCardsPage(search: search, status: status, page: page),
     );
   }
 

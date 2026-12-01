@@ -754,7 +754,7 @@ class AppLocalizations {
     0x0178: 0x9f,
   };
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Navigation Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Navigation ───────────────────────────────────────────────
   String get overview => _t(
     'Overview',
     'نظرة عامة',
@@ -764,14 +764,14 @@ class AppLocalizations {
   );
   String get approvals => _t(
     'Approvals',
-    'Ã˜Â§Ã™â€žÃ™â€¦Ã™Ë†Ã˜Â§Ã™ÂÃ™â€šÃ˜Â§Ã˜Âª',
+    'الموافقات',
     nl: 'Goedkeuringen',
     fr: 'Approbations',
     de: 'Genehmigungen',
   );
   String get drivers => _t(
     'Drivers',
-    'Ã˜Â§Ã™â€žÃ˜Â³Ã˜Â§Ã˜Â¦Ã™â€šÃ™Ë†Ã™â€ ',
+    'السائقون',
     nl: 'Chauffeurs',
     fr: 'Chauffeurs',
     de: 'Fahrer',
@@ -2547,131 +2547,131 @@ class AppLocalizations {
   );
   String get signOut => _t(
     'Sign out',
-    'Ã˜ÂªÃ˜Â³Ã˜Â¬Ã™Å Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â±Ã™Ë†Ã˜Â¬',
+    'تسجيل الخروج',
     nl: 'Uitloggen',
-    fr: 'DÃƒÂ©connexion',
+    fr: 'Déconnexion',
     de: 'Abmelden',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Sign In Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Sign In ──────────────────────────────────────────────────
   String get adminDashboard => _t(
     'Admin Dashboard',
-    'Ã™â€žÃ™Ë†Ã˜Â­Ã˜Â© Ã˜ÂªÃ˜Â­Ã™Æ’Ã™â€¦ Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â´Ã˜Â±Ã™Â',
+    'لوحة تحكم المشرف',
     nl: 'Beheerdersdashboard',
     fr: 'Tableau de bord admin',
     de: 'Admin-Dashboard',
   );
   String get manageDescription => _t(
     'Manage drivers, restaurants, orders, and support from one place.',
-    'Ã˜Â¥Ã˜Â¯Ã˜Â§Ã˜Â±Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â³Ã˜Â§Ã˜Â¦Ã™â€šÃ™Å Ã™â€  Ã™Ë†Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â·Ã˜Â§Ã˜Â¹Ã™â€¦ Ã™Ë†Ã˜Â§Ã™â€žÃ˜Â·Ã™â€žÃ˜Â¨Ã˜Â§Ã˜Âª Ã™Ë†Ã˜Â§Ã™â€žÃ˜Â¯Ã˜Â¹Ã™â€¦ Ã™â€¦Ã™â€  Ã™â€¦Ã™Æ’Ã˜Â§Ã™â€  Ã™Ë†Ã˜Â§Ã˜Â­Ã˜Â¯.',
-    nl: 'Beheer chauffeurs, restaurants, bestellingen en ondersteuning vanuit ÃƒÂ©ÃƒÂ©n plek.',
-    fr: 'GÃƒÂ©rez les chauffeurs, restaurants, commandes et le support depuis un seul endroit.',
+    'إدارة السائقين والمطاعم والطلبات والدعم من مكان واحد.',
+    nl: 'Beheer chauffeurs, restaurants, bestellingen en ondersteuning vanuit één plek.',
+    fr: 'Gérez les chauffeurs, restaurants, commandes et le support depuis un seul endroit.',
     de: 'Verwalten Sie Fahrer, Restaurants, Bestellungen und Support von einem Ort aus.',
   );
   String get welcomeBack => _t(
     'Welcome back',
-    'Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã™â€¹Ã˜Â§ Ã˜Â¨Ã˜Â¹Ã™Ë†Ã˜Â¯Ã˜ÂªÃ™Æ’',
+    'مرحبًا بعودتك',
     nl: 'Welkom terug',
     fr: 'Bon retour',
-    de: 'Willkommen zurÃƒÂ¼ck',
+    de: 'Willkommen zurück',
   );
   String get enterPhoneToSignIn => _t(
     'Enter your phone number to sign in',
-    'Ã˜Â£Ã˜Â¯Ã˜Â®Ã™â€ž Ã˜Â±Ã™â€šÃ™â€¦ Ã™â€¡Ã˜Â§Ã˜ÂªÃ™ÂÃ™Æ’ Ã™â€žÃ˜ÂªÃ˜Â³Ã˜Â¬Ã™Å Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â¯Ã˜Â®Ã™Ë†Ã™â€ž',
+    'أدخل رقم هاتفك لتسجيل الدخول',
     nl: 'Voer uw telefoonnummer in om in te loggen',
-    fr: 'Entrez votre numÃƒÂ©ro de tÃƒÂ©lÃƒÂ©phone pour vous connecter',
+    fr: 'Entrez votre numéro de téléphone pour vous connecter',
     de: 'Geben Sie Ihre Telefonnummer ein, um sich anzumelden',
   );
   String get phoneNumber => _t(
     'Phone Number',
-    'Ã˜Â±Ã™â€šÃ™â€¦ Ã˜Â§Ã™â€žÃ™â€¡Ã˜Â§Ã˜ÂªÃ™Â',
+    'رقم الهاتف',
     nl: 'Telefoonnummer',
-    fr: 'NumÃƒÂ©ro de tÃƒÂ©lÃƒÂ©phone',
+    fr: 'Numéro de téléphone',
     de: 'Telefonnummer',
   );
   String get sendOtp => _t(
     'Send OTP',
-    'Ã˜Â¥Ã˜Â±Ã˜Â³Ã˜Â§Ã™â€ž Ã˜Â±Ã™â€¦Ã˜Â² Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â­Ã™â€šÃ™â€š',
+    'إرسال رمز التحقق',
     nl: 'OTP verzenden',
     fr: 'Envoyer OTP',
     de: 'OTP senden',
   );
   String get enterYourPhone => _t(
     'Enter your phone number',
-    'Ã˜Â£Ã˜Â¯Ã˜Â®Ã™â€ž Ã˜Â±Ã™â€šÃ™â€¦ Ã™â€¡Ã˜Â§Ã˜ÂªÃ™ÂÃ™Æ’',
+    'أدخل رقم هاتفك',
     nl: 'Voer uw telefoonnummer in',
-    fr: 'Entrez votre numÃƒÂ©ro de tÃƒÂ©lÃƒÂ©phone',
+    fr: 'Entrez votre numéro de téléphone',
     de: 'Geben Sie Ihre Telefonnummer ein',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ OTP Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── OTP ──────────────────────────────────────────────────────
   String get verifyOtp => _t(
     'Verify OTP',
-    'Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â­Ã™â€šÃ™â€š Ã™â€¦Ã™â€  Ã˜Â§Ã™â€žÃ˜Â±Ã™â€¦Ã˜Â²',
-    nl: 'OTP verifiÃƒÂ«ren',
-    fr: 'VÃƒÂ©rifier OTP',
+    'التحقق من الرمز',
+    nl: 'OTP verifiëren',
+    fr: 'Vérifier OTP',
     de: 'OTP verifizieren',
   );
   String enterCodeSentTo(String phone) => _t(
     'Enter the code sent to $phone',
-    'Ã˜Â£Ã˜Â¯Ã˜Â®Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â±Ã™â€¦Ã˜Â² Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â±Ã˜Â³Ã™â€ž Ã˜Â¥Ã™â€žÃ™â€° $phone',
+    'أدخل الرمز المرسل إلى $phone',
     nl: 'Voer de code in die is verzonden naar $phone',
-    fr: 'Entrez le code envoyÃƒÂ© au $phone',
+    fr: 'Entrez le code envoyé au $phone',
     de: 'Geben Sie den Code ein, der an $phone gesendet wurde',
   );
   String get testOtpLabel => _t(
     'Test OTP: ',
-    'Ã˜Â±Ã™â€¦Ã˜Â² Ã˜Â§Ã˜Â®Ã˜ÂªÃ˜Â¨Ã˜Â§Ã˜Â±: ',
+    'رمز اختبار: ',
     nl: 'Test OTP: ',
     fr: 'OTP de test : ',
     de: 'Test-OTP: ',
   );
   String get otpCode => _t(
     'OTP Code',
-    'Ã˜Â±Ã™â€¦Ã˜Â² Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â­Ã™â€šÃ™â€š',
+    'رمز التحقق',
     nl: 'OTP-code',
     fr: 'Code OTP',
     de: 'OTP-Code',
   );
   String get enterOtpCode => _t(
     'Enter the OTP code',
-    'Ã˜Â£Ã˜Â¯Ã˜Â®Ã™â€ž Ã˜Â±Ã™â€¦Ã˜Â² Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â­Ã™â€šÃ™â€š',
+    'أدخل رمز التحقق',
     nl: 'Voer de OTP-code in',
     fr: 'Entrez le code OTP',
     de: 'Geben Sie den OTP-Code ein',
   );
   String get verify => _t(
     'Verify',
-    'Ã˜ÂªÃ˜Â­Ã™â€šÃ™â€š',
-    nl: 'VerifiÃƒÂ«ren',
-    fr: 'VÃƒÂ©rifier',
+    'تحقق',
+    nl: 'Verifiëren',
+    fr: 'Vérifier',
     de: 'Verifizieren',
   );
   String get changePhoneNumber => _t(
     'Change phone number',
-    'Ã˜ÂªÃ˜ÂºÃ™Å Ã™Å Ã˜Â± Ã˜Â±Ã™â€šÃ™â€¦ Ã˜Â§Ã™â€žÃ™â€¡Ã˜Â§Ã˜ÂªÃ™Â',
+    'تغيير رقم الهاتف',
     nl: 'Telefoonnummer wijzigen',
-    fr: 'Changer le numÃƒÂ©ro de tÃƒÂ©lÃƒÂ©phone',
-    de: 'Telefonnummer ÃƒÂ¤ndern',
+    fr: 'Changer le numéro de téléphone',
+    de: 'Telefonnummer ändern',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Sign Out Dialog Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Sign Out Dialog ──────────────────────────────────────────
   String get signOutConfirm => _t(
     'Are you sure you want to sign out?',
-    'Ã™â€¡Ã™â€ž Ã˜Â£Ã™â€ Ã˜Âª Ã™â€¦Ã˜ÂªÃ˜Â£Ã™Æ’Ã˜Â¯ Ã˜Â£Ã™â€ Ã™Æ’ Ã˜ÂªÃ˜Â±Ã™Å Ã˜Â¯ Ã˜ÂªÃ˜Â³Ã˜Â¬Ã™Å Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â±Ã™Ë†Ã˜Â¬Ã˜Å¸',
+    'هل أنت متأكد أنك تريد تسجيل الخروج؟',
     nl: 'Weet u zeker dat u wilt uitloggen?',
-    fr: 'ÃƒÅ tes-vous sÃƒÂ»r de vouloir vous dÃƒÂ©connecter ?',
-    de: 'Sind Sie sicher, dass Sie sich abmelden mÃƒÂ¶chten?',
+    fr: 'Êtes-vous sûr de vouloir vous déconnecter ?',
+    de: 'Sind Sie sicher, dass Sie sich abmelden möchten?',
   );
   String get cancel => _t(
     'Cancel',
-    'Ã˜Â¥Ã™â€žÃ˜ÂºÃ˜Â§Ã˜Â¡',
+    'إلغاء',
     nl: 'Annuleren',
     fr: 'Annuler',
     de: 'Abbrechen',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Dashboard Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Dashboard ────────────────────────────────────────────────
   String get overviewSubtitle => _t(
     "Here's what's happening across your platform today.",
     'إليك ما يحدث على منصتك اليوم.',
@@ -2943,7 +2943,7 @@ class AppLocalizations {
     fr: 'Livrée par le restaurant',
     de: 'Vom Restaurant geliefert',
   );
-  String orderStatusLabel(String status) {
+  String orderStatusLabel(String status, {bool isPickup = false}) {
     final normalized = status.trim().toUpperCase().replaceAll(
       RegExp(r'[\s-]+'),
       '_',
@@ -2957,8 +2957,9 @@ class AppLocalizations {
       'READY' => ready,
       'PICKED_UP' => pickedUp,
       'ON_THE_WAY' => onTheWay,
-      'DELIVERED' => delivered,
-      'RESTAURANT_DELIVERED' => restaurantDelivered,
+      'DELIVERED' => isPickup ? pickedUp : delivered,
+      'RESTAURANT_DELIVERED' =>
+        isPickup ? readyForPickup : restaurantDelivered,
       'COMPLETED' => completed,
       'CANCELLED' || 'CANCELED' => cancelled,
       'REJECTED' => rejected,
@@ -3631,7 +3632,7 @@ class AppLocalizations {
     de: '$drivers Fahrer · $restaurants Restaurants',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Drivers Screen Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Drivers Screen ───────────────────────────────────────────
   String driversScreenSub(int total, int online, int offline) => _t(
     '$total drivers - $online online - $offline offline',
     '$total سائقون - $online متصلون - $offline غير متصلين',
@@ -3653,58 +3654,58 @@ class AppLocalizations {
   );
   String get searchByNameOrPhone => _t(
     'Search by name or phone...',
-    'Ã˜Â§Ã™â€žÃ˜Â¨Ã˜Â­Ã˜Â« Ã˜Â¨Ã˜Â§Ã™â€žÃ˜Â§Ã˜Â³Ã™â€¦ Ã˜Â£Ã™Ë† Ã˜Â§Ã™â€žÃ™â€¡Ã˜Â§Ã˜ÂªÃ™Â...',
+    'البحث بالاسم أو الهاتف...',
     nl: 'Zoeken op naam of telefoon...',
-    fr: 'Rechercher par nom ou tÃƒÂ©lÃƒÂ©phone...',
+    fr: 'Rechercher par nom ou téléphone...',
     de: 'Nach Name oder Telefon suchen...',
   );
   String get all =>
-      _t('All', 'Ã˜Â§Ã™â€žÃ™Æ’Ã™â€ž', nl: 'Alle', fr: 'Tous', de: 'Alle');
+      _t('All', 'الكل', nl: 'Alle', fr: 'Tous', de: 'Alle');
   String get driver => _t(
     'Driver',
-    'Ã˜Â§Ã™â€žÃ˜Â³Ã˜Â§Ã˜Â¦Ã™â€š',
+    'السائق',
     nl: 'Chauffeur',
     fr: 'Chauffeur',
     de: 'Fahrer',
   );
   String get status => _t(
     'Status',
-    'Ã˜Â§Ã™â€žÃ˜Â­Ã˜Â§Ã™â€žÃ˜Â©',
+    'الحالة',
     nl: 'Status',
     fr: 'Statut',
     de: 'Status',
   );
   String get phone => _t(
     'Phone',
-    'Ã˜Â§Ã™â€žÃ™â€¡Ã˜Â§Ã˜ÂªÃ™Â',
+    'الهاتف',
     nl: 'Telefoon',
-    fr: 'TÃƒÂ©lÃƒÂ©phone',
+    fr: 'Téléphone',
     de: 'Telefon',
   );
   String get location => _t(
     'Location',
-    'Ã˜Â§Ã™â€žÃ™â€¦Ã™Ë†Ã™â€šÃ˜Â¹',
+    'الموقع',
     nl: 'Locatie',
     fr: 'Emplacement',
     de: 'Standort',
   );
   String get noDriversMatchFilters => _t(
     'No drivers match your filters',
-    'Ã™â€žÃ˜Â§ Ã™Å Ã™Ë†Ã˜Â¬Ã˜Â¯ Ã˜Â³Ã˜Â§Ã˜Â¦Ã™â€šÃ™Ë†Ã™â€  Ã™â€¦Ã˜Â·Ã˜Â§Ã˜Â¨Ã™â€šÃ™Ë†Ã™â€  Ã™â€žÃ™â€žÃ™ÂÃ™â€žÃ˜Â§Ã˜ÂªÃ˜Â±',
+    'لا يوجد سائقون مطابقون للفلاتر',
     nl: 'Geen chauffeurs komen overeen met uw filters',
-    fr: 'Aucun chauffeur ne correspond ÃƒÂ  vos filtres',
+    fr: 'Aucun chauffeur ne correspond à vos filtres',
     de: 'Keine Fahrer entsprechen Ihren Filtern',
   );
   String get noLocation => _t(
     'No location',
-    'Ã™â€žÃ˜Â§ Ã™Å Ã™Ë†Ã˜Â¬Ã˜Â¯ Ã™â€¦Ã™Ë†Ã™â€šÃ˜Â¹',
+    'لا يوجد موقع',
     nl: 'Geen locatie',
     fr: 'Aucun emplacement',
     de: 'Kein Standort',
   );
   String get allDriversOffline => _t(
     'All drivers are currently offline',
-    'Ã˜Â¬Ã™â€¦Ã™Å Ã˜Â¹ Ã˜Â§Ã™â€žÃ˜Â³Ã˜Â§Ã˜Â¦Ã™â€šÃ™Å Ã™â€  Ã˜ÂºÃ™Å Ã˜Â± Ã™â€¦Ã˜ÂªÃ˜ÂµÃ™â€žÃ™Å Ã™â€  Ã˜Â­Ã˜Â§Ã™â€žÃ™Å Ã˜Â§Ã™â€¹',
+    'جميع السائقين غير متصلين حالياً',
     nl: 'Alle chauffeurs zijn momenteel offline',
     fr: 'Tous les chauffeurs sont actuellement hors ligne',
     de: 'Alle Fahrer sind derzeit offline',
@@ -3717,50 +3718,50 @@ class AppLocalizations {
     de: '$total registrierte Fahrer - Standorte erscheinen, wenn Fahrer online gehen',
   );
   String get mapView =>
-      _t('Map', 'Ã˜Â®Ã˜Â±Ã™Å Ã˜Â·Ã˜Â©', nl: 'Kaart', fr: 'Carte', de: 'Karte');
+      _t('Map', 'خريطة', nl: 'Kaart', fr: 'Carte', de: 'Karte');
   String get listView => _t(
     'List',
-    'Ã™â€šÃ˜Â§Ã˜Â¦Ã™â€¦Ã˜Â©',
+    'قائمة',
     nl: 'Lijst',
     fr: 'Liste',
     de: 'Liste',
   );
   String get noLocationsAvailable => _t(
     'No driver locations available',
-    'Ã™â€žÃ˜Â§ Ã˜ÂªÃ™Ë†Ã˜Â¬Ã˜Â¯ Ã™â€¦Ã™Ë†Ã˜Â§Ã™â€šÃ˜Â¹ Ã˜Â³Ã˜Â§Ã˜Â¦Ã™â€šÃ™Å Ã™â€  Ã™â€¦Ã˜ÂªÃ˜Â§Ã˜Â­Ã˜Â©',
+    'لا توجد مواقع سائقين متاحة',
     nl: 'Geen chauffeurlocaties beschikbaar',
     fr: 'Aucun emplacement de chauffeur disponible',
-    de: 'Keine Fahrerstandorte verfÃƒÂ¼gbar',
+    de: 'Keine Fahrerstandorte verfügbar',
   );
   String get allRegions => _t(
     'All Regions',
-    'Ã˜Â¬Ã™â€¦Ã™Å Ã˜Â¹ Ã˜Â§Ã™â€žÃ™â€¦Ã™â€ Ã˜Â§Ã˜Â·Ã™â€š',
+    'جميع المناطق',
     nl: 'Alle regio\'s',
-    fr: 'Toutes les rÃƒÂ©gions',
+    fr: 'Toutes les régions',
     de: 'Alle Regionen',
   );
   String get otherRegion => _t(
     'Other',
-    'Ã˜Â£Ã˜Â®Ã˜Â±Ã™â€°',
+    'أخرى',
     nl: 'Overig',
     fr: 'Autre',
     de: 'Sonstige',
   );
   String driversInRegion(int count) => _t(
     '$count drivers',
-    '$count Ã˜Â³Ã˜Â§Ã˜Â¦Ã™â€šÃ™Å Ã™â€ ',
+    '$count سائقين',
     nl: '$count chauffeurs',
     fr: '$count chauffeurs',
     de: '$count Fahrer',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Approvals Screen Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Approvals Screen ─────────────────────────────────────────
   String applicationsWaitingReview(int count) => _t(
     '$count applications waiting for review',
-    '$count Ã˜Â·Ã™â€žÃ˜Â¨Ã˜Â§Ã˜Âª Ã™ÂÃ™Å  Ã˜Â§Ã™â€ Ã˜ÂªÃ˜Â¸Ã˜Â§Ã˜Â± Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â±Ã˜Â§Ã˜Â¬Ã˜Â¹Ã˜Â©',
+    '$count طلبات في انتظار المراجعة',
     nl: '$count aanvragen wachten op beoordeling',
-    fr: '$count demandes en attente de rÃƒÂ©vision',
-    de: '$count AntrÃƒÂ¤ge warten auf ÃƒÅ“berprÃƒÂ¼fung',
+    fr: '$count demandes en attente de révision',
+    de: '$count Anträge warten auf Überprüfung',
   );
   String get pending => _t(
     'Pending',
@@ -3795,285 +3796,285 @@ class AppLocalizations {
 
   String get decline => _t(
     'Decline',
-    'Ã˜Â±Ã™ÂÃ˜Â¶',
+    'رفض',
     nl: 'Afwijzen',
     fr: 'Refuser',
     de: 'Ablehnen',
   );
   String get approve => _t(
     'Approve',
-    'Ã™â€šÃ˜Â¨Ã™Ë†Ã™â€ž',
+    'قبول',
     nl: 'Goedkeuren',
     fr: 'Approuver',
     de: 'Genehmigen',
   );
   String get activate => _t(
     'Activate',
-    'Ã˜ÂªÃ™ÂÃ˜Â¹Ã™Å Ã™â€ž',
+    'تفعيل',
     nl: 'Activeren',
     fr: 'Activer',
     de: 'Aktivieren',
   );
   String get suspend => _t(
     'Suspend',
-    'ØªØ¹Ù„ÙŠÙ‚',
+    'تعليق',
     nl: 'Opschorten',
     fr: 'Suspendre',
     de: 'Sperren',
   );
   String get suspendDriver => _t(
     'Suspend Driver',
-    'ØªØ¹Ù„ÙŠÙ‚ Ø§Ù„Ø³Ø§Ø¦Ù‚',
+    'تعليق السائق',
     nl: 'Chauffeur opschorten',
     fr: 'Suspendre le chauffeur',
     de: 'Fahrer sperren',
   );
   String get activateDriver => _t(
     'Activate Driver',
-    'ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø³Ø§Ø¦Ù‚',
+    'تفعيل السائق',
     nl: 'Chauffeur activeren',
     fr: 'Activer le chauffeur',
     de: 'Fahrer aktivieren',
   );
   String get suspended => _t(
     'Suspended',
-    'Ù…Ø¹Ù„Ù‘Ù‚',
+    'معلّق',
     nl: 'Opgeschort',
     fr: 'Suspendu',
     de: 'Gesperrt',
   );
   String get actions => _t(
     'Actions',
-    'Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª',
+    'إجراءات',
     nl: 'Acties',
     fr: 'Actions',
     de: 'Aktionen',
   );
   String get allCaughtUp => _t(
     'All caught up',
-    'Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ˜Â§Ã™â€ Ã˜ÂªÃ™â€¡Ã˜Â§Ã˜Â¡ Ã™â€¦Ã™â€  Ã˜Â§Ã™â€žÃ™Æ’Ã™â€ž',
+    'تم الانتهاء من الكل',
     nl: 'Alles bijgewerkt',
-    fr: 'Tout est ÃƒÂ  jour',
+    fr: 'Tout est à jour',
     de: 'Alles erledigt',
   );
   String get noPendingApplications => _t(
     'No pending applications to review',
-    'Ã™â€žÃ˜Â§ Ã˜ÂªÃ™Ë†Ã˜Â¬Ã˜Â¯ Ã˜Â·Ã™â€žÃ˜Â¨Ã˜Â§Ã˜Âª Ã™â€¦Ã˜Â¹Ã™â€žÃ™â€šÃ˜Â© Ã™â€žÃ™â€žÃ™â€¦Ã˜Â±Ã˜Â§Ã˜Â¬Ã˜Â¹Ã˜Â©',
+    'لا توجد طلبات معلقة للمراجعة',
     nl: 'Geen openstaande aanvragen om te beoordelen',
-    fr: 'Aucune demande en attente ÃƒÂ  examiner',
-    de: 'Keine ausstehenden AntrÃƒÂ¤ge zur ÃƒÅ“berprÃƒÂ¼fung',
+    fr: 'Aucune demande en attente à examiner',
+    de: 'Keine ausstehenden Anträge zur Überprüfung',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Request Detail Screen Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Request Detail Screen ───────────────────────────────────
   String get requestDetails => _t(
     'Request Details',
-    'Ã˜ÂªÃ™ÂÃ˜Â§Ã˜ÂµÃ™Å Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â·Ã™â€žÃ˜Â¨',
+    'تفاصيل الطلب',
     nl: 'Aanvraagdetails',
-    fr: 'DÃƒÂ©tails de la demande',
+    fr: 'Détails de la demande',
     de: 'Anfragedetails',
   );
   String get driverRequest => _t(
     'Driver Request',
-    'Ã˜Â·Ã™â€žÃ˜Â¨ Ã˜Â³Ã˜Â§Ã˜Â¦Ã™â€š',
+    'طلب سائق',
     nl: 'Chauffeursaanvraag',
     fr: 'Demande de chauffeur',
     de: 'Fahreranfrage',
   );
   String get restaurantRequest => _t(
     'Restaurant Request',
-    'Ã˜Â·Ã™â€žÃ˜Â¨ Ã™â€¦Ã˜Â·Ã˜Â¹Ã™â€¦',
+    'طلب مطعم',
     nl: 'Restaurantaanvraag',
     fr: 'Demande de restaurant',
     de: 'Restaurantanfrage',
   );
   String get vehicleType => _t(
     'Vehicle Type',
-    'Ã™â€ Ã™Ë†Ã˜Â¹ Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â±Ã™Æ’Ã˜Â¨Ã˜Â©',
+    'نوع المركبة',
     nl: 'Voertuigtype',
-    fr: 'Type de vÃƒÂ©hicule',
+    fr: 'Type de véhicule',
     de: 'Fahrzeugtyp',
   );
   String get serviceTypes => _t(
     'Service Types',
-    'Ã˜Â£Ã™â€ Ã™Ë†Ã˜Â§Ã˜Â¹ Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â¯Ã™â€¦Ã˜Â§Ã˜Âª',
+    'أنواع الخدمات',
     nl: 'Servicetypes',
     fr: 'Types de service',
     de: 'Diensttypen',
   );
   String get food => _t(
     'Food',
-    'Ã˜Â·Ã˜Â¹Ã˜Â§Ã™â€¦',
+    'طعام',
     nl: 'Eten',
     fr: 'Nourriture',
     de: 'Essen',
   );
   String get shipping => _t(
     'Shipping',
-    'Ã˜Â´Ã˜Â­Ã™â€ ',
+    'شحن',
     nl: 'Verzending',
     fr: 'Livraison',
     de: 'Versand',
   );
   String get taxi =>
-      _t('Taxi', 'Ã˜ÂªÃ˜Â§Ã™Æ’Ã˜Â³Ã™Å ', nl: 'Taxi', fr: 'Taxi', de: 'Taxi');
+      _t('Taxi', 'تاكسي', nl: 'Taxi', fr: 'Taxi', de: 'Taxi');
   String get documents => _t(
     'Documents',
-    'Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â³Ã˜ÂªÃ™â€ Ã˜Â¯Ã˜Â§Ã˜Âª',
+    'المستندات',
     nl: 'Documenten',
     fr: 'Documents',
     de: 'Dokumente',
   );
   String get drivingLicense => _t(
     'Driving License',
-    'Ã˜Â±Ã˜Â®Ã˜ÂµÃ˜Â© Ã˜Â§Ã™â€žÃ™â€šÃ™Å Ã˜Â§Ã˜Â¯Ã˜Â©',
+    'رخصة القيادة',
     nl: 'Rijbewijs',
     fr: 'Permis de conduire',
-    de: 'FÃƒÂ¼hrerschein',
+    de: 'Führerschein',
   );
   String get idDocument => _t(
     'ID Document',
-    'Ã™Ë†Ã˜Â«Ã™Å Ã™â€šÃ˜Â© Ã˜Â§Ã™â€žÃ™â€¡Ã™Ë†Ã™Å Ã˜Â©',
+    'وثيقة الهوية',
     nl: 'Identiteitsbewijs',
-    fr: "PiÃƒÂ¨ce d'identitÃƒÂ©",
+    fr: "Pièce d'identité",
     de: 'Ausweisdokument',
   );
   String get healthInsuranceDocument => _t(
     'Health Insurance Document',
-    'Ã™Ë†Ã˜Â«Ã™Å Ã™â€šÃ˜Â© Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â£Ã™â€¦Ã™Å Ã™â€  Ã˜Â§Ã™â€žÃ˜ÂµÃ˜Â­Ã™Å ',
+    'وثيقة التأمين الصحي',
     nl: 'Zorgverzekeringsdocument',
-    fr: "Document d'assurance santÃƒÂ©",
+    fr: "Document d'assurance santé",
     de: 'Krankenversicherungsdokument',
   );
   String get addressDocument => _t(
     'Address Document',
-    'Ã™Ë†Ã˜Â«Ã™Å Ã™â€šÃ˜Â© Ã˜Â§Ã™â€žÃ˜Â¹Ã™â€ Ã™Ë†Ã˜Â§Ã™â€ ',
+    'وثيقة العنوان',
     nl: 'Adresdocument',
     fr: "Document d'adresse",
     de: 'Adressdokument',
   );
   String get bankDocument => _t(
     'Bank Document',
-    'Ã™Ë†Ã˜Â«Ã™Å Ã™â€šÃ˜Â© Ã˜Â§Ã™â€žÃ˜Â¨Ã™â€ Ã™Æ’',
+    'وثيقة البنك',
     nl: 'Bankdocument',
     fr: 'Document bancaire',
     de: 'Bankdokument',
   );
   String get otherDocuments => _t(
     'Other Documents',
-    'Ã™â€¦Ã˜Â³Ã˜ÂªÃ™â€ Ã˜Â¯Ã˜Â§Ã˜Âª Ã˜Â£Ã˜Â®Ã˜Â±Ã™â€°',
+    'مستندات أخرى',
     nl: 'Overige documenten',
     fr: 'Autres documents',
     de: 'Andere Dokumente',
   );
   String get noDocumentsUploaded => _t(
     'No documents uploaded',
-    'Ã™â€žÃ™â€¦ Ã™Å Ã˜ÂªÃ™â€¦ Ã˜Â±Ã™ÂÃ˜Â¹ Ã™â€¦Ã˜Â³Ã˜ÂªÃ™â€ Ã˜Â¯Ã˜Â§Ã˜Âª',
-    nl: 'Geen documenten geÃƒÂ¼pload',
-    fr: 'Aucun document tÃƒÂ©lÃƒÂ©chargÃƒÂ©',
+    'لم يتم رفع مستندات',
+    nl: 'Geen documenten geüpload',
+    fr: 'Aucun document téléchargé',
     de: 'Keine Dokumente hochgeladen',
   );
   String get contactInfo => _t(
     'Contact Info',
-    'Ã™â€¦Ã˜Â¹Ã™â€žÃ™Ë†Ã™â€¦Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â§Ã˜ÂªÃ˜ÂµÃ˜Â§Ã™â€ž',
+    'معلومات الاتصال',
     nl: 'Contactgegevens',
-    fr: 'CoordonnÃƒÂ©es',
+    fr: 'Coordonnées',
     de: 'Kontaktdaten',
   );
   String get submittedDate => _t(
     'Submitted',
-    'Ã˜ÂªÃ˜Â§Ã˜Â±Ã™Å Ã˜Â® Ã˜Â§Ã™â€žÃ˜ÂªÃ™â€šÃ˜Â¯Ã™Å Ã™â€¦',
+    'تاريخ التقديم',
     nl: 'Ingediend',
     fr: 'Soumis',
     de: 'Eingereicht',
   );
   String get registeredDate => _t(
     'Registered',
-    'Ã˜ÂªÃ˜Â§Ã˜Â±Ã™Å Ã˜Â® Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â³Ã˜Â¬Ã™Å Ã™â€ž',
+    'تاريخ التسجيل',
     nl: 'Geregistreerd',
     fr: 'Inscrit',
     de: 'Registriert',
   );
   String get loadingDetails => _t(
     'Loading details...',
-    'Ã˜Â¬Ã˜Â§Ã˜Â±Ã™Å  Ã˜ÂªÃ˜Â­Ã™â€¦Ã™Å Ã™â€ž Ã˜Â§Ã™â€žÃ˜ÂªÃ™ÂÃ˜Â§Ã˜ÂµÃ™Å Ã™â€ž...',
+    'جاري تحميل التفاصيل...',
     nl: 'Details laden...',
-    fr: 'Chargement des dÃƒÂ©tails...',
+    fr: 'Chargement des détails...',
     de: 'Details werden geladen...',
   );
   String get failedToLoadDetails => _t(
     'Failed to load details',
-    'Ã™ÂÃ˜Â´Ã™â€ž Ã˜ÂªÃ˜Â­Ã™â€¦Ã™Å Ã™â€ž Ã˜Â§Ã™â€žÃ˜ÂªÃ™ÂÃ˜Â§Ã˜ÂµÃ™Å Ã™â€ž',
+    'فشل تحميل التفاصيل',
     nl: 'Kan details niet laden',
-    fr: 'Ãƒâ€°chec du chargement des dÃƒÂ©tails',
+    fr: 'Échec du chargement des détails',
     de: 'Details konnten nicht geladen werden',
   );
   String get notProvided => _t(
     'Not provided',
-    'Ã˜ÂºÃ™Å Ã˜Â± Ã™â€¦Ã˜ÂªÃ™Ë†Ã™ÂÃ˜Â±',
+    'غير متوفر',
     nl: 'Niet opgegeven',
     fr: 'Non fourni',
     de: 'Nicht angegeben',
   );
   String get viewDocument =>
-      _t('View', 'Ã˜Â¹Ã˜Â±Ã˜Â¶', nl: 'Bekijken', fr: 'Voir', de: 'Ansehen');
+      _t('View', 'عرض', nl: 'Bekijken', fr: 'Voir', de: 'Ansehen');
   String get bike => _t(
     'Bike',
-    'Ã˜Â¯Ã˜Â±Ã˜Â§Ã˜Â¬Ã˜Â©',
+    'دراجة',
     nl: 'Fiets',
-    fr: 'VÃƒÂ©lo',
+    fr: 'Vélo',
     de: 'Fahrrad',
   );
   String get motorcycle => _t(
     'Motorcycle',
-    'Ã˜Â¯Ã˜Â±Ã˜Â§Ã˜Â¬Ã˜Â© Ã™â€ Ã˜Â§Ã˜Â±Ã™Å Ã˜Â©',
+    'دراجة نارية',
     nl: 'Motor',
     fr: 'Moto',
     de: 'Motorrad',
   );
   String get car =>
-      _t('Car', 'Ã˜Â³Ã™Å Ã˜Â§Ã˜Â±Ã˜Â©', nl: 'Auto', fr: 'Voiture', de: 'Auto');
+      _t('Car', 'سيارة', nl: 'Auto', fr: 'Voiture', de: 'Auto');
   String get van => _t(
     'Van',
-    'Ã™ÂÃ˜Â§Ã™â€ ',
+    'فان',
     nl: 'Bestelbus',
     fr: 'Camionnette',
     de: 'Transporter',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Support Screen Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Support Screen ───────────────────────────────────────────
   String supportSub(int open, int inProgress, int resolved) => _t(
-    '$open open Ã‚Â· $inProgress in progress Ã‚Â· $resolved resolved',
-    '$open Ã™â€¦Ã™ÂÃ˜ÂªÃ™Ë†Ã˜Â­ Ã‚Â· $inProgress Ã™â€šÃ™Å Ã˜Â¯ Ã˜Â§Ã™â€žÃ˜ÂªÃ™â€ Ã™ÂÃ™Å Ã˜Â° Ã‚Â· $resolved Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ˜Â­Ã™â€ž',
-    nl: '$open open Ã‚Â· $inProgress in behandeling Ã‚Â· $resolved opgelost',
-    fr: '$open ouvert Ã‚Â· $inProgress en cours Ã‚Â· $resolved rÃƒÂ©solu',
-    de: '$open offen Ã‚Â· $inProgress in Bearbeitung Ã‚Â· $resolved gelÃƒÂ¶st',
+    '$open open · $inProgress in progress · $resolved resolved',
+    '$open مفتوح · $inProgress قيد التنفيذ · $resolved تم الحل',
+    nl: '$open open · $inProgress in behandeling · $resolved opgelost',
+    fr: '$open ouvert · $inProgress en cours · $resolved résolu',
+    de: '$open offen · $inProgress in Bearbeitung · $resolved gelöst',
   );
   String get open => _t(
     'Open',
-    'Ã™â€¦Ã™ÂÃ˜ÂªÃ™Ë†Ã˜Â­',
+    'مفتوح',
     nl: 'Open',
     fr: 'Ouvert',
     de: 'Offen',
   );
   String get inProgress => _t(
     'In Progress',
-    'Ã™â€šÃ™Å Ã˜Â¯ Ã˜Â§Ã™â€žÃ˜ÂªÃ™â€ Ã™ÂÃ™Å Ã˜Â°',
+    'قيد التنفيذ',
     nl: 'In behandeling',
     fr: 'En cours',
     de: 'In Bearbeitung',
   );
   String get resolved => _t(
     'Resolved',
-    'Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ˜Â­Ã™â€ž',
+    'تم الحل',
     nl: 'Opgelost',
-    fr: 'RÃƒÂ©solu',
-    de: 'GelÃƒÂ¶st',
+    fr: 'Résolu',
+    de: 'Gelöst',
   );
   String get closed => _t(
     'Closed',
-    'Ã™â€¦Ã˜ÂºÃ™â€žÃ™â€š',
+    'مغلق',
     nl: 'Gesloten',
-    fr: 'FermÃƒÂ©',
+    fr: 'Fermé',
     de: 'Geschlossen',
   );
   String get refresh => _t(
@@ -4085,254 +4086,254 @@ class AppLocalizations {
   );
   String get noTicketsFound => _t(
     'No tickets found',
-    'Ã™â€žÃ™â€¦ Ã™Å Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ˜Â¹Ã˜Â«Ã™Ë†Ã˜Â± Ã˜Â¹Ã™â€žÃ™â€° Ã˜ÂªÃ˜Â°Ã˜Â§Ã™Æ’Ã˜Â±',
+    'لم يتم العثور على تذاكر',
     nl: 'Geen tickets gevonden',
-    fr: 'Aucun ticket trouvÃƒÂ©',
+    fr: 'Aucun ticket trouvé',
     de: 'Keine Tickets gefunden',
   );
   String get selectATicket => _t(
     'Select a ticket',
-    'Ã˜Â§Ã˜Â®Ã˜ÂªÃ˜Â± Ã˜ÂªÃ˜Â°Ã™Æ’Ã˜Â±Ã˜Â©',
+    'اختر تذكرة',
     nl: 'Selecteer een ticket',
-    fr: 'SÃƒÂ©lectionnez un ticket',
-    de: 'Ticket auswÃƒÂ¤hlen',
+    fr: 'Sélectionnez un ticket',
+    de: 'Ticket auswählen',
   );
   String get writeReply => _t(
     'Write a reply...',
-    'Ã˜Â§Ã™Æ’Ã˜ÂªÃ˜Â¨ Ã˜Â±Ã˜Â¯Ã™â€¹Ã˜Â§...',
+    'اكتب ردًا...',
     nl: 'Schrijf een antwoord...',
-    fr: 'Ãƒâ€°crire une rÃƒÂ©ponse...',
+    fr: 'Écrire une réponse...',
     de: 'Antwort schreiben...',
   );
   String get reply => _t(
     'Reply',
-    'Ã˜Â±Ã˜Â¯',
+    'رد',
     nl: 'Antwoorden',
-    fr: 'RÃƒÂ©pondre',
+    fr: 'Répondre',
     de: 'Antworten',
   );
   String get markResolved => _t(
     'Mark Resolved',
-    'Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ˜Â­Ã™â€ž',
+    'تم الحل',
     nl: 'Markeer als opgelost',
-    fr: 'Marquer comme rÃƒÂ©solu',
-    de: 'Als gelÃƒÂ¶st markieren',
+    fr: 'Marquer comme résolu',
+    de: 'Als gelöst markieren',
   );
   String get close => _t(
     'Close',
-    'Ã˜Â¥Ã˜ÂºÃ™â€žÃ˜Â§Ã™â€š',
+    'إغلاق',
     nl: 'Sluiten',
     fr: 'Fermer',
-    de: 'SchlieÃƒÅ¸en',
+    de: 'Schließen',
   );
   String get low => _t(
     'Low',
-    'Ã™â€¦Ã™â€ Ã˜Â®Ã™ÂÃ˜Â¶',
+    'منخفض',
     nl: 'Laag',
     fr: 'Faible',
     de: 'Niedrig',
   );
   String get medium => _t(
     'Medium',
-    'Ã™â€¦Ã˜ÂªÃ™Ë†Ã˜Â³Ã˜Â·',
+    'متوسط',
     nl: 'Gemiddeld',
     fr: 'Moyen',
     de: 'Mittel',
   );
   String get high => _t(
     'High',
-    'Ã™â€¦Ã˜Â±Ã˜ÂªÃ™ÂÃ˜Â¹',
+    'مرتفع',
     nl: 'Hoog',
-    fr: 'Ãƒâ€°levÃƒÂ©',
+    fr: 'Élevé',
     de: 'Hoch',
   );
   String get urgent => _t(
     'Urgent',
-    'Ã˜Â¹Ã˜Â§Ã˜Â¬Ã™â€ž',
+    'عاجل',
     nl: 'Urgent',
     fr: 'Urgent',
     de: 'Dringend',
   );
   String failedToSend(String e) => _t(
     'Failed to send: $e',
-    'Ã™ÂÃ˜Â´Ã™â€ž Ã™ÂÃ™Å  Ã˜Â§Ã™â€žÃ˜Â¥Ã˜Â±Ã˜Â³Ã˜Â§Ã™â€ž: $e',
+    'فشل في الإرسال: $e',
     nl: 'Verzenden mislukt: $e',
-    fr: "Ãƒâ€°chec de l'envoi : $e",
+    fr: "Échec de l'envoi : $e",
     de: 'Senden fehlgeschlagen: $e',
   );
   String failedToUpdate(String e) => _t(
     'Failed to update: $e',
-    'Ã™ÂÃ˜Â´Ã™â€ž Ã™ÂÃ™Å  Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â­Ã˜Â¯Ã™Å Ã˜Â«: $e',
+    'فشل في التحديث: $e',
     nl: 'Bijwerken mislukt: $e',
-    fr: 'Ãƒâ€°chec de la mise ÃƒÂ  jour : $e',
+    fr: 'Échec de la mise à jour : $e',
     de: 'Aktualisierung fehlgeschlagen: $e',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Ticket Detail Screen Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Ticket Detail Screen ─────────────────────────────────────
   String get ticketDetails => _t(
     'Ticket Details',
-    'Ã˜ÂªÃ™ÂÃ˜Â§Ã˜ÂµÃ™Å Ã™â€ž Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â°Ã™Æ’Ã˜Â±Ã˜Â©',
+    'تفاصيل التذكرة',
     nl: 'Ticketdetails',
-    fr: 'DÃƒÂ©tails du ticket',
+    fr: 'Détails du ticket',
     de: 'Ticket-Details',
   );
   String get priority => _t(
     'Priority',
-    'Ã˜Â§Ã™â€žÃ˜Â£Ã™Ë†Ã™â€žÃ™Ë†Ã™Å Ã˜Â©',
+    'الأولوية',
     nl: 'Prioriteit',
-    fr: 'PrioritÃƒÂ©',
-    de: 'PrioritÃƒÂ¤t',
+    fr: 'Priorité',
+    de: 'Priorität',
   );
   String get category => _t(
     'Category',
-    'Ã˜Â§Ã™â€žÃ™ÂÃ˜Â¦Ã˜Â©',
+    'الفئة',
     nl: 'Categorie',
-    fr: 'CatÃƒÂ©gorie',
+    fr: 'Catégorie',
     de: 'Kategorie',
   );
   String get requester => _t(
     'Requester',
-    'Ã™â€¦Ã™â€šÃ˜Â¯Ã™â€¦ Ã˜Â§Ã™â€žÃ˜Â·Ã™â€žÃ˜Â¨',
+    'مقدم الطلب',
     nl: 'Aanvrager',
     fr: 'Demandeur',
     de: 'Anfragender',
   );
   String get created => _t(
     'Created',
-    'Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ˜Â¥Ã™â€ Ã˜Â´Ã˜Â§Ã˜Â¡',
+    'تم الإنشاء',
     nl: 'Aangemaakt',
-    fr: 'CrÃƒÂ©ÃƒÂ©',
+    fr: 'Créé',
     de: 'Erstellt',
   );
   String get lastActivity => _t(
     'Last Activity',
-    'Ã˜Â¢Ã˜Â®Ã˜Â± Ã™â€ Ã˜Â´Ã˜Â§Ã˜Â·',
+    'آخر نشاط',
     nl: 'Laatste activiteit',
-    fr: 'DerniÃƒÂ¨re activitÃƒÂ©',
-    de: 'Letzte AktivitÃƒÂ¤t',
+    fr: 'Dernière activité',
+    de: 'Letzte Aktivität',
   );
   String get closedAt => _t(
     'Closed',
-    'Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ˜Â¥Ã˜ÂºÃ™â€žÃ˜Â§Ã™â€š',
+    'تم الإغلاق',
     nl: 'Gesloten',
-    fr: 'FermÃƒÂ©',
+    fr: 'Fermé',
     de: 'Geschlossen',
   );
   String get conversation => _t(
     'Conversation',
-    'Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â­Ã˜Â§Ã˜Â¯Ã˜Â«Ã˜Â©',
+    'المحادثة',
     nl: 'Gesprek',
     fr: 'Conversation',
     de: 'Konversation',
   );
   String noMessages(int id) => _t(
     'No messages yet for ticket #$id',
-    'Ã™â€žÃ˜Â§ Ã˜ÂªÃ™Ë†Ã˜Â¬Ã˜Â¯ Ã˜Â±Ã˜Â³Ã˜Â§Ã˜Â¦Ã™â€ž Ã˜Â¨Ã˜Â¹Ã˜Â¯ Ã™â€žÃ™â€žÃ˜ÂªÃ˜Â°Ã™Æ’Ã˜Â±Ã˜Â© #$id',
+    'لا توجد رسائل بعد للتذكرة #$id',
     nl: 'Nog geen berichten voor ticket #$id',
     fr: 'Aucun message pour le ticket #$id',
-    de: 'Noch keine Nachrichten fÃƒÂ¼r Ticket #$id',
+    de: 'Noch keine Nachrichten für Ticket #$id',
   );
   String get assignedTo => _t(
     'Assigned To',
-    'Ã™â€¦Ã˜Â³Ã™â€ Ã˜Â¯ Ã˜Â¥Ã™â€žÃ™â€°',
+    'مسند إلى',
     nl: 'Toegewezen aan',
-    fr: 'AssignÃƒÂ© ÃƒÂ ',
+    fr: 'Assigné à',
     de: 'Zugewiesen an',
   );
   String get unassigned => _t(
     'Unassigned',
-    'Ã˜ÂºÃ™Å Ã˜Â± Ã™â€¦Ã˜Â³Ã™â€ Ã˜Â¯',
+    'غير مسند',
     nl: 'Niet toegewezen',
-    fr: 'Non assignÃƒÂ©',
+    fr: 'Non assigné',
     de: 'Nicht zugewiesen',
   );
   String get relatedOrder => _t(
     'Order',
-    'Ã˜Â§Ã™â€žÃ˜Â·Ã™â€žÃ˜Â¨',
+    'الطلب',
     nl: 'Bestelling',
     fr: 'Commande',
     de: 'Bestellung',
   );
   String get relatedRestaurant => _t(
     'Restaurant',
-    'Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â·Ã˜Â¹Ã™â€¦',
+    'المطعم',
     nl: 'Restaurant',
     fr: 'Restaurant',
     de: 'Restaurant',
   );
   String get relatedDriver => _t(
     'Driver',
-    'Ã˜Â§Ã™â€žÃ˜Â³Ã˜Â§Ã˜Â¦Ã™â€š',
+    'السائق',
     nl: 'Chauffeur',
     fr: 'Chauffeur',
     de: 'Fahrer',
   );
   String nAttachments(int n) => _t(
     '$n attachment${n == 1 ? '' : 's'}',
-    '$n Ã™â€¦Ã˜Â±Ã™ÂÃ™â€š${n == 1 ? '' : 'Ã˜Â§Ã˜Âª'}',
+    '$n مرفق${n == 1 ? '' : 'ات'}',
     nl: '$n bijlage${n == 1 ? '' : 'n'}',
-    fr: '$n piÃƒÂ¨ce${n == 1 ? '' : 's'} jointe${n == 1 ? '' : 's'}',
+    fr: '$n pièce${n == 1 ? '' : 's'} jointe${n == 1 ? '' : 's'}',
     de: '$n Anhang${n == 1 ? '' : 'e'}',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Profile Screen Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Profile Screen ───────────────────────────────────────────
   String get accountInfo => _t(
     'Account',
-    'Ã˜Â§Ã™â€žÃ˜Â­Ã˜Â³Ã˜Â§Ã˜Â¨',
+    'الحساب',
     nl: 'Account',
     fr: 'Compte',
     de: 'Konto',
   );
   String get email => _t(
     'Email',
-    'Ã˜Â§Ã™â€žÃ˜Â¨Ã˜Â±Ã™Å Ã˜Â¯ Ã˜Â§Ã™â€žÃ˜Â¥Ã™â€žÃ™Æ’Ã˜ÂªÃ˜Â±Ã™Ë†Ã™â€ Ã™Å ',
+    'البريد الإلكتروني',
     nl: 'E-mail',
     fr: 'E-mail',
     de: 'E-Mail',
   );
   String get name =>
-      _t('Name', 'Ã˜Â§Ã™â€žÃ˜Â§Ã˜Â³Ã™â€¦', nl: 'Naam', fr: 'Nom', de: 'Name');
+      _t('Name', 'الاسم', nl: 'Naam', fr: 'Nom', de: 'Name');
   String get roles => _t(
     'Roles',
-    'Ã˜Â§Ã™â€žÃ˜Â£Ã˜Â¯Ã™Ë†Ã˜Â§Ã˜Â±',
+    'الأدوار',
     nl: 'Rollen',
-    fr: 'RÃƒÂ´les',
+    fr: 'Rôles',
     de: 'Rollen',
   );
   String get verified => _t(
     'Verified',
-    'Ã™â€¦Ã™Ë†Ã˜Â«Ã™â€š',
+    'موثق',
     nl: 'Geverifieerd',
-    fr: 'VÃƒÂ©rifiÃƒÂ©',
+    fr: 'Vérifié',
     de: 'Verifiziert',
   );
   String get notVerified => _t(
     'Not verified',
-    'Ã˜ÂºÃ™Å Ã˜Â± Ã™â€¦Ã™Ë†Ã˜Â«Ã™â€š',
+    'غير موثق',
     nl: 'Niet geverifieerd',
-    fr: 'Non vÃƒÂ©rifiÃƒÂ©',
+    fr: 'Non vérifié',
     de: 'Nicht verifiziert',
   );
   String get memberSince => _t(
     'Member since',
-    'Ã˜Â¹Ã˜Â¶Ã™Ë† Ã™â€¦Ã™â€ Ã˜Â°',
+    'عضو منذ',
     nl: 'Lid sinds',
     fr: 'Membre depuis',
     de: 'Mitglied seit',
   );
   String get version => _t(
     'Version',
-    'Ã˜Â§Ã™â€žÃ˜Â§Ã™â€žÃ™Â·Ã™â€¦',
+    'الالٷم',
     nl: 'Versie',
     fr: 'Version',
     de: 'Version',
   );
   String get releaseDate => _t(
     'Release date',
-    'Ã˜ÂªÃ˜Â§Ã™â€žÃ™Â¬Ã™Ë†Ã˜Â±Ã™â€žÃ˜Â§Ã™â€ž',
+    'تال٬ورلال',
     nl: 'Releasedatum',
     fr: 'Date de sortie',
-    de: 'VerÃƒÆ’Ã…Â¸entlichungsdatum',
+    de: 'Verßentlichungsdatum',
   );
   String formatReleaseDate(DateTime date) {
     final month = switch (locale.languageCode) {
@@ -4634,134 +4635,134 @@ class AppLocalizations {
 
   String get settings => _t(
     'Settings',
-    'Ã˜Â§Ã™â€žÃ˜Â¥Ã˜Â¹Ã˜Â¯Ã˜Â§Ã˜Â¯Ã˜Â§Ã˜Âª',
+    'الإعدادات',
     nl: 'Instellingen',
-    fr: 'ParamÃƒÂ¨tres',
+    fr: 'Paramètres',
     de: 'Einstellungen',
   );
   String get theme => _t(
     'Theme',
-    'Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â¸Ã™â€¡Ã˜Â±',
+    'المظهر',
     nl: 'Thema',
-    fr: 'ThÃƒÂ¨me',
+    fr: 'Thème',
     de: 'Design',
   );
   String get darkMode =>
-      _t('Dark', 'Ã˜Â¯Ã˜Â§Ã™Æ’Ã™â€ ', nl: 'Donker', fr: 'Sombre', de: 'Dunkel');
+      _t('Dark', 'داكن', nl: 'Donker', fr: 'Sombre', de: 'Dunkel');
   String get lightMode =>
-      _t('Light', 'Ã™ÂÃ˜Â§Ã˜ÂªÃ˜Â­', nl: 'Licht', fr: 'Clair', de: 'Hell');
+      _t('Light', 'فاتح', nl: 'Licht', fr: 'Clair', de: 'Hell');
   String get systemDefault => _t(
     'System',
-    'Ã˜Â§Ã™â€žÃ™â€ Ã˜Â¸Ã˜Â§Ã™â€¦',
+    'النظام',
     nl: 'Systeem',
-    fr: 'SystÃƒÂ¨me',
+    fr: 'Système',
     de: 'System',
   );
   String get language => _t(
     'Language',
-    'Ã˜Â§Ã™â€žÃ™â€žÃ˜ÂºÃ˜Â©',
+    'اللغة',
     nl: 'Taal',
     fr: 'Langue',
     de: 'Sprache',
   );
   String get english => _t(
     'English',
-    'Ã˜Â§Ã™â€žÃ˜Â¥Ã™â€ Ã˜Â¬Ã™â€žÃ™Å Ã˜Â²Ã™Å Ã˜Â©',
+    'الإنجليزية',
     nl: 'Engels',
     fr: 'Anglais',
     de: 'Englisch',
   );
   String get arabic => _t(
     'Arabic',
-    'Ã˜Â§Ã™â€žÃ˜Â¹Ã˜Â±Ã˜Â¨Ã™Å Ã˜Â©',
+    'العربية',
     nl: 'Arabisch',
     fr: 'Arabe',
     de: 'Arabisch',
   );
   String get dutch => _t(
     'Dutch',
-    'Ã˜Â§Ã™â€žÃ™â€¡Ã™Ë†Ã™â€žÃ™â€ Ã˜Â¯Ã™Å Ã˜Â©',
+    'الهولندية',
     nl: 'Nederlands',
-    fr: 'NÃƒÂ©erlandais',
-    de: 'NiederlÃƒÂ¤ndisch',
+    fr: 'Néerlandais',
+    de: 'Niederländisch',
   );
   String get french => _t(
     'French',
-    'Ã˜Â§Ã™â€žÃ™ÂÃ˜Â±Ã™â€ Ã˜Â³Ã™Å Ã˜Â©',
+    'الفرنسية',
     nl: 'Frans',
-    fr: 'FranÃƒÂ§ais',
-    de: 'FranzÃƒÂ¶sisch',
+    fr: 'Français',
+    de: 'Französisch',
   );
   String get german => _t(
     'German',
-    'Ã˜Â§Ã™â€žÃ˜Â£Ã™â€žÃ™â€¦Ã˜Â§Ã™â€ Ã™Å Ã˜Â©',
+    'الألمانية',
     nl: 'Duits',
     fr: 'Allemand',
     de: 'Deutsch',
   );
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Shared Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // ─── Shared ───────────────────────────────────────────────────
   String get connectionError => _t(
     'Connection error. Please try again.',
-    'Ã˜Â®Ã˜Â·Ã˜Â£ Ã™ÂÃ™Å  Ã˜Â§Ã™â€žÃ˜Â§Ã˜ÂªÃ˜ÂµÃ˜Â§Ã™â€ž. Ã™Å Ã˜Â±Ã˜Â¬Ã™â€° Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â­Ã˜Â§Ã™Ë†Ã™â€žÃ˜Â© Ã™â€¦Ã˜Â±Ã˜Â© Ã˜Â£Ã˜Â®Ã˜Â±Ã™â€°.',
+    'خطأ في الاتصال. يرجى المحاولة مرة أخرى.',
     nl: 'Verbindingsfout. Probeer het opnieuw.',
-    fr: 'Erreur de connexion. Veuillez rÃƒÂ©essayer.',
+    fr: 'Erreur de connexion. Veuillez réessayer.',
     de: 'Verbindungsfehler. Bitte versuchen Sie es erneut.',
   );
   String driverApproved(String name) => _t(
     '$name approved',
-    'Ã˜ÂªÃ™â€¦Ã˜Âª Ã˜Â§Ã™â€žÃ™â€¦Ã™Ë†Ã˜Â§Ã™ÂÃ™â€šÃ˜Â© Ã˜Â¹Ã™â€žÃ™â€° $name',
+    'تمت الموافقة على $name',
     nl: '$name goedgekeurd',
-    fr: '$name approuvÃƒÂ©',
+    fr: '$name approuvé',
     de: '$name genehmigt',
   );
   String driverRejected(String name) => _t(
     '$name rejected',
-    'Ã˜ÂªÃ™â€¦ Ã˜Â±Ã™ÂÃ˜Â¶ $name',
+    'تم رفض $name',
     nl: '$name afgewezen',
-    fr: '$name refusÃƒÂ©',
+    fr: '$name refusé',
     de: '$name abgelehnt',
   );
   String driverSuspended(String name) => _t(
     '$name suspended',
-    'ØªÙ… ØªØ¹Ù„ÙŠÙ‚ $name',
+    'تم تعليق $name',
     nl: '$name opgeschort',
     fr: '$name suspendu',
     de: '$name gesperrt',
   );
   String suspendDriverConfirm(String name) => _t(
     'Suspend $name? They will no longer be active on the platform.',
-    'Ù‡Ù„ ØªØ±ÙŠØ¯ ØªØ¹Ù„ÙŠÙ‚ $nameØŸ Ù„Ù† ÙŠØ¨Ù‚Ù‰ Ù†Ø´Ø·Ù‹Ø§ Ø¹Ù„Ù‰ Ø§Ù„Ù…Ù†ØµØ©.',
+    'هل تريد تعليق $name؟ لن يبقى نشطًا على المنصة.',
     nl: '$name opschorten? Deze chauffeur is dan niet langer actief op het platform.',
     fr: 'Suspendre $name ? Ce chauffeur ne sera plus actif sur la plateforme.',
     de: '$name sperren? Dieser Fahrer ist dann auf der Plattform nicht mehr aktiv.',
   );
   String driverActivated(String name) => _t(
     '$name activated',
-    'ØªÙ… ØªÙØ¹ÙŠÙ„ $name',
+    'تم تفعيل $name',
     nl: '$name geactiveerd',
-    fr: '$name activÃ©',
+    fr: '$name activé',
     de: '$name aktiviert',
   );
   String activateDriverConfirm(String name) => _t(
     'Activate $name again? They will be allowed back on the platform.',
-    'Ù‡Ù„ ØªØ±ÙŠØ¯ Ø¥Ø¹Ø§Ø¯Ø© ØªÙØ¹ÙŠÙ„ $nameØŸ Ø³ÙŠØªÙ… Ø§Ù„Ø³Ù…Ø§Ø­ Ù„Ù‡ Ø¨Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„Ù…Ù†ØµØ©.',
+    'هل تريد إعادة تفعيل $name؟ سيتم السماح له بالعودة إلى المنصة.',
     nl: '$name opnieuw activeren? Deze chauffeur krijgt weer toegang tot het platform.',
-    fr: 'RÃ©activer $name ? Ce chauffeur sera de nouveau autorisÃ© sur la plateforme.',
+    fr: 'Réactiver $name ? Ce chauffeur sera de nouveau autorisé sur la plateforme.',
     de: '$name erneut aktivieren? Dieser Fahrer wird wieder auf der Plattform zugelassen.',
   );
   String restaurantActivated(String name) => _t(
     '$name activated',
-    'Ã˜ÂªÃ™â€¦ Ã˜ÂªÃ™ÂÃ˜Â¹Ã™Å Ã™â€ž $name',
+    'تم تفعيل $name',
     nl: '$name geactiveerd',
-    fr: '$name activÃƒÂ©',
+    fr: '$name activé',
     de: '$name aktiviert',
   );
   String failed(String e) => _t(
     'Failed: $e',
-    'Ã™ÂÃ˜Â´Ã™â€ž: $e',
+    'فشل: $e',
     nl: 'Mislukt: $e',
-    fr: 'Ãƒâ€°chec : $e',
+    fr: 'Échec : $e',
     de: 'Fehlgeschlagen: $e',
   );
   String get storeType => _t(
@@ -4780,10 +4781,10 @@ class AppLocalizations {
   );
   String get storeTypeGeneralMarket => _t(
     'General Market',
-    'سوبرماركت / بقالة',
-    nl: 'Supermarkt',
-    fr: 'Épicerie / Marché',
-    de: 'Supermarkt',
+    'متجر عام',
+    nl: 'General Market',
+    fr: 'Marché général',
+    de: 'General Market',
   );
   String get allStoreTypes => _t(
     'All store types',
@@ -5216,6 +5217,114 @@ class AppLocalizations {
       _ => status,
     };
   }
+
+  String get readyForPickup => _t(
+    'Ready for pickup',
+    'جاهز للاستلام',
+    nl: 'Klaar om af te halen',
+    fr: 'Prêt pour retrait',
+    de: 'Abholbereit',
+  );
+  String get pickupLocation => _t(
+    'Pickup location',
+    'موقع الاستلام',
+    nl: 'Afhaallocatie',
+    fr: 'Lieu de retrait',
+    de: 'Abholort',
+  );
+  String get pickupNotes => _t(
+    'Pickup notes',
+    'ملاحظات الاستلام',
+    nl: 'Afhaalnotities',
+    fr: 'Notes de retrait',
+    de: 'Abholhinweise',
+  );
+  String get fulfillment => _t(
+    'Fulfillment',
+    'التسليم',
+    nl: 'Afhandeling',
+    fr: 'Exécution',
+    de: 'Abwicklung',
+  );
+  String get paidInFullWithGiftCard => _t(
+    'Paid in full with gift card',
+    'مدفوع بالكامل ببطاقة الهدايا',
+    nl: 'Volledig betaald met cadeaukaart',
+    fr: 'Payé intégralement par carte-cadeau',
+    de: 'Vollständig mit Geschenkkarte bezahlt',
+  );
+  String get partialGiftCard => _t(
+    'Partial gift card',
+    'بطاقة هدايا جزئية',
+    nl: 'Gedeeltelijke cadeaukaart',
+    fr: 'Carte-cadeau partielle',
+    de: 'Teilweise Geschenkkarte',
+  );
+  String get pendingChangeRequest => _t(
+    'Pending change request',
+    'طلب تعديل معلق',
+    nl: 'Openstaand wijzigingsverzoek',
+    fr: 'Demande de modification en attente',
+    de: 'Ausstehende Änderungsanfrage',
+  );
+  String get awaitingCustomerApproval => _t(
+    'Awaiting customer approval',
+    'بانتظار موافقة العميل',
+    nl: 'Wacht op goedkeuring van klant',
+    fr: 'En attente de validation du client',
+    de: 'Wartet auf Kundengenehmigung',
+  );
+  String get awaitingCustomerPayment => _t(
+    'Awaiting customer payment',
+    'بانتظار دفع العميل',
+    nl: 'Wacht op betaling van klant',
+    fr: 'En attente du paiement du client',
+    de: 'Wartet auf Kundenzahlung',
+  );
+  String get previousTotal => _t(
+    'Previous total',
+    'الإجمالي السابق',
+    nl: 'Vorig totaal',
+    fr: 'Total précédent',
+    de: 'Vorherige Summe',
+  );
+  String get proposedTotal => _t(
+    'Proposed total',
+    'الإجمالي المقترح',
+    nl: 'Voorgesteld totaal',
+    fr: 'Total proposé',
+    de: 'Vorgeschlagene Summe',
+  );
+  String get priceDelta => _t(
+    'Difference',
+    'الفرق',
+    nl: 'Verschil',
+    fr: 'Différence',
+    de: 'Differenz',
+  );
+  String get changeReason =>
+      _t('Reason', 'السبب', nl: 'Reden', fr: 'Motif', de: 'Grund');
+  String get expiresAt => _t(
+    'Expires at',
+    'ينتهي في',
+    nl: 'Verloopt op',
+    fr: 'Expire le',
+    de: 'Läuft ab am',
+  );
+  String get missingOwnerEmailWarning => _t(
+    'Owner email is missing. Ask the store owner to add an email address.',
+    'البريد الإلكتروني لصاحب المتجر مفقود. اطلب من صاحب المتجر إضافة بريد إلكتروني.',
+    nl: 'E-mailadres van eigenaar ontbreekt. Vraag de winkeleigenaar een e-mailadres toe te voegen.',
+    fr: 'L’e-mail du propriétaire est manquant. Demandez au propriétaire d’ajouter une adresse e-mail.',
+    de: 'E-Mail des Inhabers fehlt. Bitten Sie den Shop-Inhaber, eine E-Mail-Adresse hinzuzufügen.',
+  );
+  String totalResults(int count) => _t(
+    '$count total',
+    'الإجمالي $count',
+    nl: '$count totaal',
+    fr: '$count au total',
+    de: '$count gesamt',
+  );
 }
 
 class _AppLocalizationsDelegate

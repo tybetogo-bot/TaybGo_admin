@@ -33,6 +33,10 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
   int? _selectedYear;
   int? _selectedMonth;
   String? _selectedStoreType;
+  int _page = 1;
+  int _totalCount = 0;
+  bool _hasNext = false;
+  bool _hasPrevious = false;
 
   @override
   void initState() {
@@ -55,21 +59,29 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
     return int.tryParse(text);
   }
 
-  Future<void> _load() async {
+  Future<void> _load({int? page}) async {
+    final targetPage = page ?? _page;
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
       final api = context.read<AdminProvider>().apiService;
-      final list = await api.getMonthlyStoreExports(
+      final res = await api.getMonthlyStoreExportsPage(
         restaurantId: _parsedRestaurantId,
         year: _selectedYear,
         month: _selectedMonth,
         storeType: _selectedStoreType,
+        page: targetPage,
       );
       if (!mounted) return;
-      setState(() => _exports = list);
+      setState(() {
+        _exports = res.results;
+        _page = targetPage;
+        _totalCount = res.count;
+        _hasNext = res.hasNext;
+        _hasPrevious = res.hasPrevious || targetPage > 1;
+      });
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = e.toString());
@@ -133,7 +145,7 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
           backgroundColor: AppColors.success,
         ),
       );
-      await _load();
+      await _load(page: 1);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -212,7 +224,7 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                           isDense: true,
                           border: const OutlineInputBorder(),
                         ),
-                        onSubmitted: (_) => _load(),
+                        onSubmitted: (_) => _load(page: 1),
                       ),
                     ),
                     SizedBox(
@@ -239,7 +251,7 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                         ],
                         onChanged: (v) {
                           setState(() => _selectedYear = v);
-                          _load();
+                          _load(page: 1);
                         },
                       ),
                     ),
@@ -267,7 +279,7 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                         ],
                         onChanged: (v) {
                           setState(() => _selectedMonth = v);
-                          _load();
+                          _load(page: 1);
                         },
                       ),
                     ),
@@ -297,7 +309,7 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                         ],
                         onChanged: (v) {
                           setState(() => _selectedStoreType = v);
-                          _load();
+                          _load(page: 1);
                         },
                       ),
                     ),
@@ -431,6 +443,19 @@ class _MonthlyExportsScreenState extends State<MonthlyExportsScreen> {
                           },
                         ),
                 ),
+                if (_totalCount > _exports.length ||
+                    _hasNext ||
+                    _hasPrevious ||
+                    _page > 1)
+                  _ExportsPaginationBar(
+                    page: _page,
+                    totalCount: _totalCount,
+                    hasNext: _hasNext,
+                    hasPrevious: _hasPrevious,
+                    loading: _loading,
+                    onPrevious: () => _load(page: _page - 1),
+                    onNext: () => _load(page: _page + 1),
+                  ),
               ],
             ),
           ),
@@ -600,6 +625,63 @@ class _Tag extends StatelessWidget {
           fontWeight: FontWeight.w700,
           color: color,
         ),
+      ),
+    );
+  }
+}
+
+class _ExportsPaginationBar extends StatelessWidget {
+  final int page;
+  final int totalCount;
+  final bool hasNext;
+  final bool hasPrevious;
+  final bool loading;
+  final VoidCallback onPrevious;
+  final VoidCallback onNext;
+
+  const _ExportsPaginationBar({
+    required this.page,
+    required this.totalCount,
+    required this.hasNext,
+    required this.hasPrevious,
+    required this.loading,
+    required this.onPrevious,
+    required this.onNext,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = AppLocalizations.of(context);
+    return Container(
+      height: 52,
+      margin: const EdgeInsets.only(top: 8),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: theme.dividerColor)),
+      ),
+      child: Row(
+        children: [
+          Text(
+            '${l.pageNumber(page)} · ${l.totalResults(totalCount)}',
+            style: TextStyle(
+              fontSize: 12,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+            ),
+          ),
+          const Spacer(),
+          IconButton(
+            key: const Key('exports-prev-page'),
+            onPressed: hasPrevious && !loading ? onPrevious : null,
+            icon: const Icon(Icons.chevron_left_rounded),
+            tooltip: l.previousPage,
+          ),
+          IconButton(
+            key: const Key('exports-next-page'),
+            onPressed: hasNext && !loading ? onNext : null,
+            icon: const Icon(Icons.chevron_right_rounded),
+            tooltip: l.nextPage,
+          ),
+        ],
       ),
     );
   }

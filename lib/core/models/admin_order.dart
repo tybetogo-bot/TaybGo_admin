@@ -30,6 +30,8 @@ class AdminOrder {
   final DateTime? updatedAt;
   final List<OrderItemSummary> items;
   final List<AdminOrderAttachment> attachments;
+  final bool hasPendingChangeRequest;
+  final AdminOrderChangeRequest? pendingChangeRequest;
 
   const AdminOrder({
     required this.id,
@@ -63,10 +65,15 @@ class AdminOrder {
     this.updatedAt,
     this.items = const [],
     this.attachments = const [],
+    this.hasPendingChangeRequest = false,
+    this.pendingChangeRequest,
   });
 
   factory AdminOrder.fromJson(Map<String, dynamic> json) {
     final rawFulfillment = _stringValue(json['fulfillment_type']).toUpperCase();
+    final pendingChangeRequest = AdminOrderChangeRequest.fromDynamic(
+      json['pending_change_request'],
+    );
     return AdminOrder(
       id: _intValue(json['id']),
       orderType: _stringValue(json['order_type']).toUpperCase(),
@@ -118,6 +125,10 @@ class AdminOrder {
               )
               .toList(growable: false) ??
           const [],
+      hasPendingChangeRequest:
+          _boolValue(json['has_pending_change_request']) ??
+          (pendingChangeRequest?.isPending ?? false),
+      pendingChangeRequest: pendingChangeRequest,
     );
   }
 
@@ -125,13 +136,66 @@ class AdminOrder {
   bool get isShipping => orderType == 'SHIPPING';
   bool get isTaxi => orderType == 'TAXI';
   bool get isPickup => fulfillmentType == 'PICKUP';
+  bool get isGeneralMarket => restaurant?.isGeneralMarket ?? false;
   bool get hasGiftCardApplied =>
       (_decimalValue(giftCardAmountApplied) ?? 0) > 0.009;
   bool get hasCardDue => (_decimalValue(cardAmountDue) ?? 0) > 0.009;
   bool get hasCashDue => (_decimalValue(cashAmountDue) ?? 0) > 0.009;
+  bool get isFullGiftCard => hasGiftCardApplied && !hasCardDue && !hasCashDue;
+  bool get isPartialGiftCard =>
+      hasGiftCardApplied && (hasCardDue || hasCashDue);
   bool get hasAttachments => attachments.isNotEmpty;
+  bool get hasActiveChangeRequest =>
+      hasPendingChangeRequest || (pendingChangeRequest?.isPending ?? false);
 
   double get totalValue => _decimalValue(totalAmount) ?? 0;
+}
+
+class AdminOrderChangeRequest {
+  final int? id;
+  final String status;
+  final DateTime? expiresAt;
+  final String? previousTotal;
+  final String? proposedTotal;
+  final String? deltaAmount;
+  final String? reason;
+
+  const AdminOrderChangeRequest({
+    this.id,
+    required this.status,
+    this.expiresAt,
+    this.previousTotal,
+    this.proposedTotal,
+    this.deltaAmount,
+    this.reason,
+  });
+
+  String get normalizedStatus => status.trim().toUpperCase();
+  bool get isPending =>
+      normalizedStatus == 'PENDING' || normalizedStatus == 'PAYMENT_REQUIRED';
+  bool get isPaymentRequired => normalizedStatus == 'PAYMENT_REQUIRED';
+
+  static AdminOrderChangeRequest? fromDynamic(dynamic value) {
+    final json = _mapValue(value);
+    if (json == null) return null;
+    return AdminOrderChangeRequest.fromJson(json);
+  }
+
+  factory AdminOrderChangeRequest.fromJson(Map<String, dynamic> json) {
+    return AdminOrderChangeRequest(
+      id: json['id'] == null ? null : _intValue(json['id']),
+      status: _nullIfEmpty(json['status'])?.toUpperCase() ?? 'PENDING',
+      expiresAt: _dateValue(json['expires_at']),
+      previousTotal: _moneyString(
+        json['previous_total'] ?? json['original_total_amount'],
+      ),
+      proposedTotal: _moneyString(
+        json['proposed_total'] ?? json['proposed_total_amount'],
+      ),
+      deltaAmount: _moneyString(json['delta_amount'] ?? json['price_difference']),
+      reason: _nullIfEmpty(json['reason']),
+    );
+  }
 }
 
 class AdminOrderAttachment {
@@ -213,6 +277,7 @@ class OrderRestaurantSummary {
   final OrderAddress? address;
   final String phone;
   final String status;
+  final String? storeType;
   final DateTime? createdAt;
 
   const OrderRestaurantSummary({
@@ -222,8 +287,12 @@ class OrderRestaurantSummary {
     this.address,
     required this.phone,
     required this.status,
+    this.storeType,
     this.createdAt,
   });
+
+  bool get isGeneralMarket =>
+      storeType?.trim().toUpperCase() == 'GENERAL_MARKET';
 
   static OrderRestaurantSummary? fromDynamic(dynamic value) {
     final json = _mapValue(value);
@@ -239,6 +308,7 @@ class OrderRestaurantSummary {
       address: OrderAddress.fromDynamic(json['address']),
       phone: _stringValue(json['phone']),
       status: _stringValue(json['status']).toUpperCase(),
+      storeType: _nullIfEmpty(json['store_type'])?.toUpperCase(),
       createdAt: _dateValue(json['created_at']),
     );
   }

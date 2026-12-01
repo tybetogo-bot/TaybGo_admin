@@ -179,8 +179,9 @@ class _CreateDriverScreenState extends State<CreateDriverScreen> {
                   errorText: _error('user.phone'),
                 ),
                 ManagedTextField(
+                  key: const Key('driver-email'),
                   controller: _email,
-                  label: '${l.email} (${l.optional})',
+                  label: l.email,
                   icon: Icons.alternate_email_rounded,
                   keyboardType: TextInputType.emailAddress,
                   errorText: _error('user.email'),

@@ -347,6 +347,51 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
                         ? restaurant.phone
                         : l.notProvided,
                   ),
+                  _buildDetailRow(
+                    context,
+                    l.email,
+                    (restaurant.ownerEmail?.trim().isNotEmpty ?? false)
+                        ? restaurant.ownerEmail!
+                        : l.notProvided,
+                  ),
+                  if (restaurant.ownerNeedsEmail == true) ...[
+                    const SizedBox(height: 8),
+                    Container(
+                      key: const Key('missing-owner-email-warning'),
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.warning.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusSmall,
+                        ),
+                        border: Border.all(
+                          color: AppColors.warning.withValues(alpha: 0.45),
+                        ),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.warning_amber_rounded,
+                            size: 18,
+                            color: AppColors.warning,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              l.missingOwnerEmailWarning,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: Theme.of(context).colorScheme.onSurface,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: 16),

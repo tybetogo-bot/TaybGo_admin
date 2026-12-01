@@ -36,22 +36,22 @@ class _OrdersScreenState extends State<OrdersScreen> {
   bool _searchOpen = false;
   int _countryRevision = 0;
   int _requestVersion = 0;
+  late final CountryFilterProvider _countryFilter;
 
   @override
   void initState() {
     super.initState();
-    final countryFilter = context.read<CountryFilterProvider>();
-    _countryRevision = countryFilter.revision;
-    countryFilter.registerConsumer('orders');
-    countryFilter.addListener(_handleCountryChanged);
+    _countryFilter = context.read<CountryFilterProvider>();
+    _countryRevision = _countryFilter.revision;
+    _countryFilter.registerConsumer('orders');
+    _countryFilter.addListener(_handleCountryChanged);
     Future.microtask(_fetchOrders);
   }
 
   @override
   void dispose() {
-    final countryFilter = context.read<CountryFilterProvider>();
-    countryFilter.removeListener(_handleCountryChanged);
-    countryFilter.unregisterConsumer('orders');
+    _countryFilter.removeListener(_handleCountryChanged);
+    _countryFilter.unregisterConsumer('orders');
     _searchController.dispose();
     super.dispose();
   }
@@ -249,6 +249,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
             'ACCEPTED': l.accepted,
             'ON_THE_WAY': l.onTheWay,
             'DELIVERED': l.delivered,
+            'RESTAURANT_DELIVERED': l.restaurantDelivered,
             'COMPLETED': l.completed,
             'REJECTED': l.rejected,
             'EXPIRED': l.expired,
@@ -519,6 +520,7 @@ class _OrderSummary extends StatelessWidget {
             'ACCEPTED',
             'ON_THE_WAY',
             'DELIVERED',
+            'RESTAURANT_DELIVERED',
           }.contains(o.status),
         )
         .length;
@@ -747,7 +749,11 @@ class _OrderRowState extends State<_OrderRow> {
                         ),
                         const SizedBox(width: 12),
                         _StatusPill(
-                          label: _statusLabel(order.status, l),
+                          label: _statusLabel(
+                            order.status,
+                            l,
+                            isPickup: order.isPickup,
+                          ),
                           color: statusColor,
                         ),
                       ],
@@ -799,7 +805,11 @@ class _OrderRowState extends State<_OrderRow> {
                     child: Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: _StatusPill(
-                        label: _statusLabel(order.status, l),
+                        label: _statusLabel(
+                          order.status,
+                          l,
+                          isPickup: order.isPickup,
+                        ),
                         color: statusColor,
                       ),
                     ),
@@ -877,15 +887,91 @@ class _OrderRowLead extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 3),
-              _SubtleText(
-                order.isPickup
-                    ? '${_paymentLabel(order.paymentType, l)} · ${l.inStorePickup}'
-                    : _paymentLabel(order.paymentType, l),
-              ),
+              _SubtleText(_paymentLabel(order.paymentType, l)),
+              if (order.isPickup ||
+                  order.isGeneralMarket ||
+                  order.hasGiftCardApplied ||
+                  order.hasAttachments ||
+                  order.hasActiveChangeRequest) ...[
+                const SizedBox(height: 5),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    if (order.isPickup)
+                      _MiniBadge(
+                        label: l.inStorePickup,
+                        color: AppColors.info,
+                      ),
+                    if (order.isGeneralMarket)
+                      _MiniBadge(
+                        label: l.storeTypeGeneralMarket,
+                        color: AppColors.primary,
+                      ),
+                    if (order.hasGiftCardApplied)
+                      _MiniBadge(
+                        label: order.isFullGiftCard
+                            ? l.paidInFullWithGiftCard
+                            : l.partialGiftCard,
+                        color: order.isFullGiftCard
+                            ? AppColors.success
+                            : AppColors.info,
+                      ),
+                    if (order.hasAttachments)
+                      _MiniBadge(
+                        icon: Icons.attach_file_rounded,
+                        label: '${order.attachments.length}',
+                        color: AppColors.info,
+                      ),
+                    if (order.hasActiveChangeRequest)
+                      _MiniBadge(
+                        icon: Icons.edit_notifications_outlined,
+                        label: l.pendingChangeRequest,
+                        color: AppColors.warning,
+                      ),
+                  ],
+                ),
+              ],
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class _MiniBadge extends StatelessWidget {
+  final IconData? icon;
+  final String label;
+  final Color color;
+
+  const _MiniBadge({this.icon, required this.label, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 11, color: color),
+            const SizedBox(width: 3),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1070,6 +1156,7 @@ Color _statusColor(String status) {
     case 'ACCEPTED':
     case 'ON_THE_WAY':
     case 'DELIVERED':
+    case 'RESTAURANT_DELIVERED':
       return AppColors.info;
     case 'COMPLETED':
       return AppColors.success;
@@ -1121,7 +1208,11 @@ String _typeLabel(String type, AppLocalizations l) {
   }
 }
 
-String _statusLabel(String status, AppLocalizations l) {
+String _statusLabel(
+  String status,
+  AppLocalizations l, {
+  bool isPickup = false,
+}) {
   switch (status) {
     case 'PENDING':
       return l.pending;
@@ -1134,7 +1225,9 @@ String _statusLabel(String status, AppLocalizations l) {
     case 'ON_THE_WAY':
       return l.onTheWay;
     case 'DELIVERED':
-      return l.delivered;
+      return isPickup ? l.pickedUp : l.delivered;
+    case 'RESTAURANT_DELIVERED':
+      return isPickup ? l.readyForPickup : l.restaurantDelivered;
     case 'COMPLETED':
       return l.completed;
     case 'REJECTED':
@@ -1162,8 +1255,15 @@ String _paymentLabel(String paymentType, AppLocalizations l) {
 }
 
 String _formatAmount(String? amount) {
-  if (amount == null || amount.trim().isEmpty) return '-';
-  return amount;
+  if (amount == null) return '-';
+  final trimmed = amount.trim();
+  if (trimmed.isEmpty) return '-';
+  if (trimmed.startsWith('€')) return trimmed;
+  if (trimmed.startsWith('-')) {
+    final rest = trimmed.substring(1).trim();
+    return rest.startsWith('€') ? '-$rest' : '-€$rest';
+  }
+  return '€$trimmed';
 }
 
 String _formatDate(DateTime? date) {

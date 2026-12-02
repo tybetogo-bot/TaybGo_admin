@@ -603,9 +603,20 @@ class AppLocalizations {
   }
 
   String resolveError(String value) {
-    return switch (value) {
+    final repaired = _repairMojibake(value);
+    final normalized = repaired.trim().toLowerCase();
+    if (normalized.contains('no active account') ||
+        normalized.contains('unable to log in') ||
+        normalized.contains('invalid phone or password') ||
+        normalized.contains('incorrect password')) {
+      return errorAuthInvalidCredentials;
+    }
+    if (normalized == 'connection error. please try again.') {
+      return connectionError;
+    }
+    return switch (repaired) {
       errorPhoneAlreadyRegisteredKey => errorAuthPhoneAlreadyRegistered,
-      _ => _repairMojibake(value),
+      _ => repaired,
     };
   }
 
@@ -683,6 +694,14 @@ class AppLocalizations {
     nl: 'Dit nummer is al geregistreerd.',
     fr: 'Ce numéro est déjà enregistré.',
     de: 'Diese Nummer ist bereits registriert.',
+  );
+
+  String get errorAuthInvalidCredentials => _t(
+    'Incorrect phone number or password.',
+    'رقم الهاتف أو كلمة المرور غير صحيحة.',
+    nl: 'Onjuist telefoonnummer of wachtwoord.',
+    fr: 'Numéro de téléphone ou mot de passe incorrect.',
+    de: 'Telefonnummer oder Passwort ist falsch.',
   );
 
   static String _repairMojibake(String value) {

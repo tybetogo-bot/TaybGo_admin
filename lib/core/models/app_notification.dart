@@ -128,8 +128,10 @@ class AppNotificationDestination {
   const AppNotificationDestination({required this.path, this.notificationId});
 
   factory AppNotificationDestination.fromData(Map<String, dynamic> data) {
-    final type = data['type']?.toString().trim() ?? '';
-    final ticketId = AppNotification.positiveInt(data['ticket_id']);
+    final type = data['type']?.toString().trim().toLowerCase() ?? '';
+    final ticketId = AppNotification.positiveInt(
+      data['ticket_id'] ?? data['ticketId'],
+    );
     final notificationId = AppNotification.positiveInt(
       data['notification_id'] ?? data['id'],
     );
@@ -137,6 +139,80 @@ class AppNotificationDestination {
     if (supportNotificationTypes.contains(type) && ticketId != null) {
       return AppNotificationDestination(
         path: '/support/$ticketId',
+        notificationId: notificationId,
+      );
+    }
+
+    const orderTypes = <String>{
+      'new_order',
+      'dispatch_offer',
+      'order_update',
+      'order_updated',
+      'order_accepted',
+      'order_rejected',
+      'order_cancelled',
+    };
+    final orderId = AppNotification.positiveInt(
+      data['order_id'] ?? data['orderId'],
+    );
+    if ((orderTypes.contains(type) || type.startsWith('order_')) &&
+        orderId != null) {
+      return AppNotificationDestination(
+        path: '/orders/$orderId',
+        notificationId: notificationId,
+      );
+    }
+
+    const driverTypes = <String>{
+      'driver_verification',
+      'driver_application',
+      'driver_approval',
+    };
+    final driverId = AppNotification.positiveInt(
+      data['driver_id'] ?? data['driverId'],
+    );
+    if ((driverTypes.contains(type) || type.startsWith('driver_')) &&
+        driverId != null) {
+      final isApproval =
+          type.contains('approval') ||
+          type.contains('application') ||
+          type.contains('request');
+      return AppNotificationDestination(
+        path: isApproval
+            ? '/approvals/driver/$driverId'
+            : '/management/drivers/$driverId',
+        notificationId: notificationId,
+      );
+    }
+
+    const restaurantTypes = <String>{
+      'restaurant_approval',
+      'restaurant_application',
+      'restaurant_request',
+      'item_out_of_stock',
+    };
+    final restaurantId = AppNotification.positiveInt(
+      data['restaurant_id'] ?? data['restaurantId'],
+    );
+    if ((restaurantTypes.contains(type) ||
+            type.startsWith('restaurant_') ||
+            type.startsWith('store_')) &&
+        restaurantId != null) {
+      final isApproval =
+          type.contains('approval') ||
+          type.contains('application') ||
+          type.contains('request');
+      return AppNotificationDestination(
+        path: isApproval
+            ? '/approvals/restaurant/$restaurantId'
+            : '/management/restaurants/$restaurantId',
+        notificationId: notificationId,
+      );
+    }
+
+    if (type.startsWith('promo') || type.startsWith('promotion')) {
+      return AppNotificationDestination(
+        path: '/profile/promos',
         notificationId: notificationId,
       );
     }

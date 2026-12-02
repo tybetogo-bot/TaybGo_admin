@@ -5318,6 +5318,13 @@ class AppLocalizations {
     fr: 'L’e-mail du propriétaire est manquant. Demandez au propriétaire d’ajouter une adresse e-mail.',
     de: 'E-Mail des Inhabers fehlt. Bitten Sie den Shop-Inhaber, eine E-Mail-Adresse hinzuzufügen.',
   );
+  String get missingDriverEmailWarning => _t(
+    'Driver email is missing. Ask the driver to add an email address.',
+    'البريد الإلكتروني للسائق مفقود. اطلب من السائق إضافة بريد إلكتروني.',
+    nl: 'E-mailadres van chauffeur ontbreekt. Vraag de chauffeur een e-mailadres toe te voegen.',
+    fr: 'L’e-mail du livreur est manquant. Demandez au livreur d’ajouter une adresse e-mail.',
+    de: 'E-Mail des Fahrers fehlt. Bitten Sie den Fahrer, eine E-Mail-Adresse hinzuzufügen.',
+  );
   String totalResults(int count) => _t(
     '$count total',
     'الإجمالي $count',

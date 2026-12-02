@@ -43,8 +43,72 @@ void main() {
       AppNotificationDestination.fromData({
         'type': 'unknown_type',
         'ticket_id': '42',
+        'order_id': '12',
+        'driver_id': '9',
+        'restaurant_id': '4',
       }).path,
       '/notifications',
+    );
+  });
+
+  test('routes order, driver, restaurant, and promo notifications', () {
+    expect(
+      AppNotificationDestination.fromData({
+        'type': 'new_order',
+        'order_id': '42',
+      }).path,
+      '/orders/42',
+    );
+    expect(
+      AppNotificationDestination.fromData({
+        'type': 'order_cancelled',
+        'orderId': 77,
+      }).path,
+      '/orders/77',
+    );
+    expect(
+      AppNotificationDestination.fromData({
+        'type': 'order_update',
+        'order_id': '0',
+      }).path,
+      '/notifications',
+    );
+
+    expect(
+      AppNotificationDestination.fromData({
+        'type': 'driver_verification',
+        'driver_id': '15',
+      }).path,
+      '/management/drivers/15',
+    );
+    expect(
+      AppNotificationDestination.fromData({
+        'type': 'driver_application',
+        'driver_id': 16,
+      }).path,
+      '/approvals/driver/16',
+    );
+
+    expect(
+      AppNotificationDestination.fromData({
+        'type': 'restaurant_approval',
+        'restaurant_id': '21',
+      }).path,
+      '/approvals/restaurant/21',
+    );
+    expect(
+      AppNotificationDestination.fromData({
+        'type': 'item_out_of_stock',
+        'restaurant_id': 22,
+      }).path,
+      '/management/restaurants/22',
+    );
+
+    expect(
+      AppNotificationDestination.fromData({
+        'type': 'promotion_submitted',
+      }).path,
+      '/profile/promos',
     );
   });
 

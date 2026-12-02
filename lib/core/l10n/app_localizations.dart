@@ -508,6 +508,48 @@ class AppLocalizations {
     fr: "Actualiser les bannières et compteurs",
     de: "Banner und Zähler aktualisieren",
   );
+  String get release1013Change1 => _t(
+    "Added General Market and Restaurant store-type controls, minimum order settings, and server-side store-type and fulfillment filters on Restaurants and Orders.",
+    "إضافة خيارات نوع المتجر (متجر عام ومطعم) وإعدادات الحد الأدنى للطلب وفلاتر نوع المتجر ونوع التنفيذ على المتاجر والطلبات.",
+    nl: "Winkeltype-opties voor Algemene Markt en Restaurant, minimumbestelbedragen en filters op winkeltype en uitvoering voor Winkels en Bestellingen toegevoegd.",
+    fr: "Ajout des options de type de boutique (marché général et restaurant), du montant minimum et des filtres serveur sur les boutiques et commandes.",
+    de: "Geschäftstyp-Steuerung (Allgemeiner Markt und Restaurant), Mindestbestellwerte sowie Filter für Geschäftstyp und Abwicklung bei Geschäften und Bestellungen hinzugefügt.",
+  );
+  String get release1013Change2 => _t(
+    "Added the Monthly Store PDF Exports workspace with a searchable store picker, manual batch generation, and signed PDF download and link refresh.",
+    "إضافة مساحة تصدير تقارير PDF الشهرية للمتاجر مع أداة بحث لاختيار المتجر والإنشاء اليدوي وتنزيل ملفات PDF الموقعة وتحديث روابطها.",
+    nl: "Maandelijkse PDF-exportweergave toegevoegd met zoekbare winkelkiezer, handmatige generatie en vernieuwbare ondertekende PDF-downloads.",
+    fr: "Ajout des exports PDF mensuels avec sélecteur de boutique, génération manuelle, téléchargement signé et actualisation du lien.",
+    de: "Bereich für monatliche Store-PDF-Exporte mit durchsuchbarer Geschäftsauswahl, manueller Generierung und signierten PDF-Downloads ergänzt.",
+  );
+  String get release1013Change3 => _t(
+    "Added the Digital Gift Cards console to list, issue with one-time code reveal, adjust balances with ledger audit entries, and void cards.",
+    "إضافة لوحة بطاقات الهدايا الرقمية لعرض البطاقات وإصدارها مع إظهار الرمز لمرة واحدة وتعديل الأرصدة بسجل تدقيق وإلغاء البطاقات.",
+    nl: "Beheerconsole voor digitale cadeaukaarten toegevoegd voor overzicht, eenmalige codeweergave bij uitgifte, saldo-aanpassingen en intrekken.",
+    fr: "Ajout de la console des cartes cadeaux numériques pour lister, émettre avec code unique, ajuster les soldes avec journal et annuler des cartes.",
+    de: "Konsole für digitale Geschenkkarten hinzugefügt: Karten auflisten, einmalige Code-Anzeige bei Ausgabe, Saldoanpassung mit Verlauf und Stornierung.",
+  );
+  String get release1013Change4 => _t(
+    "Updated order details with pickup vs. delivery badges, Wallet/Gift Card + Cash split breakdown, inline attachment previews, and Seller change-request and cash-override audit history.",
+    "تحديث تفاصيل الطلبات بشارات الاستلام مقابل التوصيل وتفاصيل الدفع بالمحفظة/بطاقة الهدية والنقد ومعاينة المرفقات وسجل تعديلات البائع وتجاوزات النقد.",
+    nl: "Besteldetails uitgebreid met afhaal- en bezorgbadges, Wallet/cadeaukaart- en contantsplitsing, bijlagevoorbeelden en volledige wijzigings- en kasbeheeraudit.",
+    fr: "Détails de commande enrichis : badges retrait/livraison, répartition portefeuille/carte cadeau + espèces, aperçu des pièces jointes et historique des modifications.",
+    de: "Bestelldetails erweitert: Abhol-/Liefer-Badges, Wallet-/Geschenkkarten- und Bar-Aufteilung, Anhangsvorschau sowie Verlauf aller Bestelländerungen und Bar-Überschreibungen.",
+  );
+  String get release1013Change5 => _t(
+    "Added deep-linked Admin notifications for support tickets, orders, driver and restaurant approvals/profiles, and promotions, plus missing owner and driver email warnings.",
+    "إضافة توجيه مباشر لإشعارات المشرف لتذاكر الدعم والطلبات وطلبات وملفات السائقين والمتاجر والعروض، مع تنبيهات نقص البريد الإلكتروني للمالك أو السائق.",
+    nl: "Diepe navigatielinks toegevoegd voor ondersteunings-, bestel-, chauffeurs-, winkel- en promotiemeldingen, plus waarschuwingen bij ontbrekend e-mailadres.",
+    fr: "Liens directs ajoutés pour les notifications de support, commandes, livreurs, boutiques et promotions, ainsi que les alertes d’e-mail manquant.",
+    de: "Direktweiterleitung für Support-, Bestell-, Fahrer-, Restaurant- und Aktionsbenachrichtigungen sowie Warnungen bei fehlenden Inhaber- oder Fahrer-E-Mails hinzugefügt.",
+  );
+  String get release1013Change6 => _t(
+    "Completed localization parity across English, Arabic RTL, Dutch, French, and German.",
+    "استكمال تطابق الترجمة الكامل عبر اللغات الإنجليزية والعربية (من اليمين لليسار) والهولندية والفرنسية والألمانية.",
+    nl: "Volledige vertaalpariteit afgerond in het Engels, Arabisch (RTL), Nederlands, Frans en Duits.",
+    fr: "Parité de traduction complète en anglais, arabe (RTL), néerlandais, français et allemand.",
+    de: "Vollständige Übersetzungsparität für Englisch, Arabisch (RTL), Niederländisch, Französisch und Deutsch abgeschlossen.",
+  );
   String get release1012Change1 => _t(
     "Added restaurant promotions under Profile with clear review and visibility queues.",
     "إضافة عروض المطاعم في الملف الشخصي مع قوائم واضحة للمراجعة والظهور.",

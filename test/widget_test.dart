@@ -57,6 +57,41 @@ void main() {
       );
     });
 
+    test('localizes the generic DRF invalid-credentials error', () {
+      const backendMessage =
+          'No active account found with the given credentials';
+      final en = AppLocalizations(const Locale('en'));
+      final ar = AppLocalizations(const Locale('ar'));
+      final nl = AppLocalizations(const Locale('nl'));
+      final fr = AppLocalizations(const Locale('fr'));
+      final de = AppLocalizations(const Locale('de'));
+
+      expect(
+        en.resolveError(backendMessage),
+        'Incorrect phone number or password.',
+      );
+      expect(
+        ar.resolveError(backendMessage),
+        '\u0631\u0642\u0645 \u0627\u0644\u0647\u0627\u062a\u0641 \u0623\u0648 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u063a\u064a\u0631 \u0635\u062d\u064a\u062d\u0629.',
+      );
+      expect(
+        nl.resolveError(backendMessage),
+        'Onjuist telefoonnummer of wachtwoord.',
+      );
+      expect(
+        fr.resolveError(backendMessage),
+        'Num\u00e9ro de t\u00e9l\u00e9phone ou mot de passe incorrect.',
+      );
+      expect(
+        de.resolveError(backendMessage),
+        'Telefonnummer oder Passwort ist falsch.',
+      );
+      expect(
+        en.resolveError('Connection error. Please try again.'),
+        en.connectionError,
+      );
+    });
+
     test('localizes pricing policy copy and errors', () {
       final ar = AppLocalizations(const Locale('ar'));
       final fr = AppLocalizations(const Locale('fr'));

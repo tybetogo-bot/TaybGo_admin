@@ -28,6 +28,7 @@ class AddUserScreen extends StatefulWidget {
 class _AddUserScreenState extends State<AddUserScreen> {
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   Country _phoneCountry = Country.defaultCountry;
@@ -41,6 +42,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
   void dispose() {
     _nameController.dispose();
     _phoneController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -87,6 +89,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
       _phoneCountry.dialCode,
       _phoneController.text,
     );
+    final email = _emailController.text.trim().toLowerCase();
     final password = _passwordController.text;
 
     if (_accountType == null) errors['role'] = l.selectAccountTypeError;
@@ -99,6 +102,11 @@ class _AddUserScreenState extends State<AddUserScreen> {
       errors['phone'] = l.requiredField;
     } else if (!RegExp(r'^\+[0-9]{7,19}$').hasMatch(phone)) {
       errors['phone'] = l.invalidPhone;
+    }
+    if (email.isEmpty) {
+      errors['email'] = l.requiredField;
+    } else if (!ManagedEntityValidation.isValidEmail(email)) {
+      errors['email'] = l.invalidEmail;
     }
     if (password.isEmpty) {
       errors['password'] = l.requiredField;
@@ -132,6 +140,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         _phoneCountry.dialCode,
         _phoneController.text,
       ),
+      'email': _emailController.text.trim().toLowerCase(),
       'password': _passwordController.text,
       'role': _accountType!.apiRole,
       'name': _nameController.text.trim(),
@@ -147,15 +156,19 @@ class _AddUserScreenState extends State<AddUserScreen> {
     } on ApiException catch (error) {
       if (!mounted) return;
       final fieldErrors = Map<String, String>.of(error.fieldErrors);
-      if (error.statusCode == 409) {
-        fieldErrors['phone'] = l.duplicatePhone;
+      if (error.statusCode == 409 && fieldErrors.isEmpty) {
+        if (error.message.toLowerCase().contains('email')) {
+          fieldErrors['email'] = error.message;
+        } else {
+          fieldErrors['phone'] = l.duplicatePhone;
+        }
       }
       setState(() {
         _errors = fieldErrors;
         _formError = fieldErrors.isEmpty
             ? error.message
             : error.statusCode == 409
-            ? l.duplicatePhone
+            ? (fieldErrors['email'] ?? l.duplicatePhone)
             : l.serverRejectedFields;
       });
     } catch (_) {
@@ -275,6 +288,14 @@ class _AddUserScreenState extends State<AddUserScreen> {
                       },
                       label: '${l.phone} *',
                       errorText: _errors['phone'],
+                    ),
+                    ManagedTextField(
+                      key: const Key('add-user-email'),
+                      controller: _emailController,
+                      label: '${l.email} *',
+                      icon: Icons.alternate_email_rounded,
+                      keyboardType: TextInputType.emailAddress,
+                      errorText: _errors['email'],
                     ),
                   ],
                 ),

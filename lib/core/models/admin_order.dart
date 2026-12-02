@@ -1,6 +1,7 @@
 class AdminOrder {
   final int id;
   final String orderType;
+  final String fulfillmentType;
   final String paymentType;
   final OrderPerson? customer;
   final String? deliveryInstructions;
@@ -12,6 +13,9 @@ class AdminOrder {
   final String? deliveryFee;
   final String? tip;
   final String? totalAmount;
+  final String? giftCardAmountApplied;
+  final String? cardAmountDue;
+  final String? cashAmountDue;
   final OrderAddress? pickupAddress;
   final OrderAddress? dropoffAddress;
   final String? requestedVehicleType;
@@ -25,10 +29,16 @@ class AdminOrder {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final List<OrderItemSummary> items;
+  final List<AdminOrderAttachment> attachments;
+  final bool hasPendingChangeRequest;
+  final AdminOrderChangeRequest? pendingChangeRequest;
+  final AdminOrderChangeRequest? latestChangeRequest;
+  final List<AdminOrderChangeRequest> changeRequestHistory;
 
   const AdminOrder({
     required this.id,
     required this.orderType,
+    this.fulfillmentType = 'DELIVERY',
     required this.paymentType,
     this.customer,
     this.deliveryInstructions,
@@ -40,6 +50,9 @@ class AdminOrder {
     this.deliveryFee,
     this.tip,
     this.totalAmount,
+    this.giftCardAmountApplied,
+    this.cardAmountDue,
+    this.cashAmountDue,
     this.pickupAddress,
     this.dropoffAddress,
     this.requestedVehicleType,
@@ -53,12 +66,32 @@ class AdminOrder {
     this.createdAt,
     this.updatedAt,
     this.items = const [],
+    this.attachments = const [],
+    this.hasPendingChangeRequest = false,
+    this.pendingChangeRequest,
+    this.latestChangeRequest,
+    this.changeRequestHistory = const [],
   });
 
   factory AdminOrder.fromJson(Map<String, dynamic> json) {
+    final rawFulfillment = _stringValue(json['fulfillment_type']).toUpperCase();
+    final pendingChangeRequest = AdminOrderChangeRequest.fromDynamic(
+      json['pending_change_request'],
+    );
+    final latestChangeRequest = AdminOrderChangeRequest.fromDynamic(
+      json['latest_change_request'],
+    );
+    final rawHistory = json['change_request_history'];
+    final history = (rawHistory is List)
+        ? rawHistory
+              .map(AdminOrderChangeRequest.fromDynamic)
+              .whereType<AdminOrderChangeRequest>()
+              .toList(growable: false)
+        : const <AdminOrderChangeRequest>[];
     return AdminOrder(
       id: _intValue(json['id']),
       orderType: _stringValue(json['order_type']).toUpperCase(),
+      fulfillmentType: rawFulfillment.isEmpty ? 'DELIVERY' : rawFulfillment,
       paymentType: _stringValue(json['payment_type']).toUpperCase(),
       customer: OrderPerson.fromDynamic(json['customer']),
       deliveryInstructions: _nullIfEmpty(json['delivery_instructions']),
@@ -70,6 +103,9 @@ class AdminOrder {
       deliveryFee: _moneyString(json['delivery_fee']),
       tip: _moneyString(json['tip']),
       totalAmount: _moneyString(json['total_amount']),
+      giftCardAmountApplied: _moneyString(json['gift_card_amount_applied']),
+      cardAmountDue: _moneyString(json['card_amount_due']),
+      cashAmountDue: _moneyString(json['cash_amount_due']),
       pickupAddress: OrderAddress.fromDynamic(json['pickup_address']),
       dropoffAddress: OrderAddress.fromDynamic(json['dropoff_address']),
       requestedVehicleType: _nullIfEmpty(json['requested_vehicle_type']),
@@ -93,14 +129,204 @@ class AdminOrder {
               )
               .toList() ??
           const [],
+      attachments:
+          (json['attachments'] as List<dynamic>?)
+              ?.whereType<Map>()
+              .map(
+                (item) => AdminOrderAttachment.fromJson(
+                  Map<String, dynamic>.from(item),
+                ),
+              )
+              .toList(growable: false) ??
+          const [],
+      hasPendingChangeRequest:
+          _boolValue(json['has_pending_change_request']) ??
+          (pendingChangeRequest?.isPending ?? false),
+      pendingChangeRequest: pendingChangeRequest,
+      latestChangeRequest: latestChangeRequest,
+      changeRequestHistory: history,
     );
   }
 
   bool get isFood => orderType == 'FOOD';
   bool get isShipping => orderType == 'SHIPPING';
   bool get isTaxi => orderType == 'TAXI';
+  bool get isPickup => fulfillmentType == 'PICKUP';
+  bool get isGeneralMarket => restaurant?.isGeneralMarket ?? false;
+  bool get hasGiftCardApplied =>
+      (_decimalValue(giftCardAmountApplied) ?? 0) > 0.009;
+  bool get hasCardDue => (_decimalValue(cardAmountDue) ?? 0) > 0.009;
+  bool get hasCashDue => (_decimalValue(cashAmountDue) ?? 0) > 0.009;
+  bool get isFullGiftCard => hasGiftCardApplied && !hasCardDue && !hasCashDue;
+  bool get isPartialGiftCard =>
+      hasGiftCardApplied && (hasCardDue || hasCashDue);
+  bool get hasAttachments => attachments.isNotEmpty;
+  bool get hasActiveChangeRequest =>
+      hasPendingChangeRequest || (pendingChangeRequest?.isPending ?? false);
+
+  List<AdminOrderChangeRequest> get resolvedChangeRequests {
+    final activeId = hasActiveChangeRequest ? pendingChangeRequest?.id : null;
+    final list = changeRequestHistory.isNotEmpty
+        ? changeRequestHistory
+        : (latestChangeRequest != null
+              ? [latestChangeRequest!]
+              : const <AdminOrderChangeRequest>[]);
+    if (!hasActiveChangeRequest) return list;
+    return list
+        .where((entry) => entry.id != activeId && !entry.isPending)
+        .toList(growable: false);
+  }
 
   double get totalValue => _decimalValue(totalAmount) ?? 0;
+}
+
+class AdminOrderChangeItemSnapshot {
+  final int? itemId;
+  final String name;
+  final int quantity;
+  final String? unitPrice;
+  final String? lineTotal;
+
+  const AdminOrderChangeItemSnapshot({
+    this.itemId,
+    required this.name,
+    required this.quantity,
+    this.unitPrice,
+    this.lineTotal,
+  });
+
+  factory AdminOrderChangeItemSnapshot.fromJson(Map<String, dynamic> json) {
+    return AdminOrderChangeItemSnapshot(
+      itemId: json['item_id'] == null ? null : _intValue(json['item_id']),
+      name: _nullIfEmpty(json['name'] ?? json['item_name']) ?? 'Item',
+      quantity: _intValue(json['quantity']) == 0 ? 1 : _intValue(json['quantity']),
+      unitPrice: _moneyString(json['unit_price']),
+      lineTotal: _moneyString(json['line_total']),
+    );
+  }
+}
+
+List<AdminOrderChangeItemSnapshot> _parseChangeItems(dynamic rawList) {
+  if (rawList is! List) return const [];
+  return rawList
+      .whereType<Map>()
+      .map(
+        (entry) => AdminOrderChangeItemSnapshot.fromJson(
+          Map<String, dynamic>.from(entry),
+        ),
+      )
+      .toList(growable: false);
+}
+
+class AdminOrderChangeRequest {
+  final String? id;
+  final String status;
+  final DateTime? expiresAt;
+  final String? previousTotal;
+  final String? proposedTotal;
+  final String? deltaAmount;
+  final String? reason;
+  final String? customerNote;
+  final bool appliedBySellerOverride;
+  final List<AdminOrderChangeItemSnapshot> originalItems;
+  final List<AdminOrderChangeItemSnapshot> proposedItems;
+  final String? requestedByName;
+  final String? decidedByName;
+  final DateTime? createdAt;
+  final DateTime? decidedAt;
+  final DateTime? appliedAt;
+
+  const AdminOrderChangeRequest({
+    this.id,
+    required this.status,
+    this.expiresAt,
+    this.previousTotal,
+    this.proposedTotal,
+    this.deltaAmount,
+    this.reason,
+    this.customerNote,
+    this.appliedBySellerOverride = false,
+    this.originalItems = const [],
+    this.proposedItems = const [],
+    this.requestedByName,
+    this.decidedByName,
+    this.createdAt,
+    this.decidedAt,
+    this.appliedAt,
+  });
+
+  String get normalizedStatus => status.trim().toUpperCase();
+  bool get isPending =>
+      normalizedStatus == 'PENDING' || normalizedStatus == 'PAYMENT_REQUIRED';
+  bool get isPaymentRequired => normalizedStatus == 'PAYMENT_REQUIRED';
+
+  static AdminOrderChangeRequest? fromDynamic(dynamic value) {
+    final json = _mapValue(value);
+    if (json == null) return null;
+    return AdminOrderChangeRequest.fromJson(json);
+  }
+
+  factory AdminOrderChangeRequest.fromJson(Map<String, dynamic> json) {
+    return AdminOrderChangeRequest(
+      id: _nullIfEmpty(json['id']),
+      status: _nullIfEmpty(json['status'])?.toUpperCase() ?? 'PENDING',
+      expiresAt: _dateValue(json['expires_at']),
+      previousTotal: _moneyString(
+        json['previous_total'] ?? json['original_total_amount'],
+      ),
+      proposedTotal: _moneyString(
+        json['proposed_total'] ?? json['proposed_total_amount'],
+      ),
+      deltaAmount: _moneyString(json['delta_amount'] ?? json['price_difference']),
+      reason: _nullIfEmpty(json['reason']),
+      customerNote: _nullIfEmpty(json['customer_note']),
+      appliedBySellerOverride:
+          _boolValue(json['applied_by_seller_override']) ?? false,
+      originalItems: _parseChangeItems(json['original_items']),
+      proposedItems: _parseChangeItems(json['proposed_items']),
+      requestedByName: _nullIfEmpty(json['requested_by_name']),
+      decidedByName: _nullIfEmpty(json['decided_by_name']),
+      createdAt: _dateValue(json['created_at']),
+      decidedAt: _dateValue(json['decided_at']),
+      appliedAt: _dateValue(json['applied_at']),
+    );
+  }
+}
+
+class AdminOrderAttachment {
+  final String id;
+  final String fileName;
+  final String contentType;
+  final int byteSize;
+  final String? downloadUrl;
+  final DateTime? downloadUrlExpiresAt;
+
+  const AdminOrderAttachment({
+    required this.id,
+    required this.fileName,
+    required this.contentType,
+    this.byteSize = 0,
+    this.downloadUrl,
+    this.downloadUrlExpiresAt,
+  });
+
+  factory AdminOrderAttachment.fromJson(Map<String, dynamic> json) {
+    return AdminOrderAttachment(
+      id: _stringValue(json['id']),
+      fileName: _stringValue(
+        json['original_filename'] ?? json['file_name'] ?? json['filename'],
+      ),
+      contentType: _stringValue(json['mime_type'] ?? json['content_type']),
+      byteSize: _intValue(json['size_bytes'] ?? json['byte_size']),
+      downloadUrl: _nullIfEmpty(json['download_url'] ?? json['url']),
+      downloadUrlExpiresAt: _dateValue(json['download_url_expires_at']),
+    );
+  }
+
+  bool get isImage => contentType.toLowerCase().startsWith('image/');
+  bool get isPdf =>
+      contentType.toLowerCase().contains('pdf') ||
+      fileName.toLowerCase().endsWith('.pdf');
 }
 
 class OrderPerson {
@@ -146,6 +372,7 @@ class OrderRestaurantSummary {
   final OrderAddress? address;
   final String phone;
   final String status;
+  final String? storeType;
   final DateTime? createdAt;
 
   const OrderRestaurantSummary({
@@ -155,8 +382,12 @@ class OrderRestaurantSummary {
     this.address,
     required this.phone,
     required this.status,
+    this.storeType,
     this.createdAt,
   });
+
+  bool get isGeneralMarket =>
+      storeType?.trim().toUpperCase() == 'GENERAL_MARKET';
 
   static OrderRestaurantSummary? fromDynamic(dynamic value) {
     final json = _mapValue(value);
@@ -172,6 +403,7 @@ class OrderRestaurantSummary {
       address: OrderAddress.fromDynamic(json['address']),
       phone: _stringValue(json['phone']),
       status: _stringValue(json['status']).toUpperCase(),
+      storeType: _nullIfEmpty(json['store_type'])?.toUpperCase(),
       createdAt: _dateValue(json['created_at']),
     );
   }

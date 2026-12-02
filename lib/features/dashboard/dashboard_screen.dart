@@ -117,6 +117,31 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       width: compactHeader ? double.infinity : 300,
                       child: const CountryFilterDropdown(),
                     ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          key: const Key('dashboard-monthly-exports-shortcut'),
+                          onPressed: () => context.push('/exports'),
+                          icon: const Icon(
+                            Icons.picture_as_pdf_outlined,
+                            size: 16,
+                          ),
+                          label: Text(l.monthlyPdfExports),
+                        ),
+                        OutlinedButton.icon(
+                          key: const Key('dashboard-gift-cards-shortcut'),
+                          onPressed: () => context.push('/gift-cards'),
+                          icon: const Icon(
+                            Icons.card_giftcard_outlined,
+                            size: 16,
+                          ),
+                          label: Text(l.giftCards),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 24),
 
                     // Stats cards

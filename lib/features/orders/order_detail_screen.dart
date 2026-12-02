@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/admin_order.dart';
@@ -129,6 +130,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _DetailHeader(order: order),
+            if (order.hasActiveChangeRequest) ...[
+              const SizedBox(height: 14),
+              _PendingChangeRequestPanel(order: order),
+            ],
             const SizedBox(height: 18),
             LayoutBuilder(
               builder: (context, constraints) {
@@ -140,8 +145,16 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                     _PeoplePanel(order: order),
                     const SizedBox(height: 14),
                     _OrderContentPanel(order: order),
-                    const SizedBox(height: 14),
-                    _InstructionsPanel(order: order),
+                    if (!order.isPickup ||
+                        (order.deliveryInstructions?.trim().isNotEmpty ??
+                            false)) ...[
+                      const SizedBox(height: 14),
+                      _InstructionsPanel(order: order),
+                    ],
+                    if (order.hasAttachments) ...[
+                      const SizedBox(height: 14),
+                      _AttachmentsPanel(order: order),
+                    ],
                   ],
                 );
                 final right = Column(
@@ -155,6 +168,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                       history: _history,
                       loading: _historyLoading,
                     ),
+                    if (order.resolvedChangeRequests.isNotEmpty) ...[
+                      const SizedBox(height: 14),
+                      _ChangeRequestHistoryPanel(order: order),
+                    ],
                   ],
                 );
 
@@ -275,7 +292,23 @@ class _DetailHeader extends StatelessWidget {
             alignment: WrapAlignment.end,
             children: [
               _Pill(label: _typeLabel(order.orderType, l), color: typeColor),
-              _Pill(label: _statusLabel(order.status, l), color: statusColor),
+              if (order.isGeneralMarket)
+                _Pill(label: l.storeTypeGeneralMarket, color: AppColors.primary),
+              if (order.isPickup)
+                _Pill(label: l.inStorePickup, color: AppColors.info),
+              _Pill(
+                label: _statusLabel(order.status, l, isPickup: order.isPickup),
+                color: statusColor,
+              ),
+              if (order.hasGiftCardApplied)
+                _Pill(
+                  label: order.isFullGiftCard
+                      ? l.paidInFullWithGiftCard
+                      : l.partialGiftCard,
+                  color: order.isFullGiftCard
+                      ? AppColors.success
+                      : AppColors.info,
+                ),
               _Pill(
                 label: order.isPaid ? l.paid : l.unpaid,
                 color: order.isPaid ? AppColors.success : AppColors.warning,
@@ -323,6 +356,81 @@ class _DetailHeader extends StatelessWidget {
   }
 }
 
+class _PendingChangeRequestPanel extends StatelessWidget {
+  final AdminOrder order;
+
+  const _PendingChangeRequestPanel({required this.order});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = AppLocalizations.of(context);
+    final cr = order.pendingChangeRequest;
+    final stateLabel = cr?.isPaymentRequired == true
+        ? l.awaitingCustomerPayment
+        : l.awaitingCustomerApproval;
+
+    return Container(
+      key: const Key('pending-change-request-panel'),
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.warning.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusSmall),
+        border: Border.all(color: AppColors.warning.withValues(alpha: 0.45)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Icon(
+                Icons.edit_notifications_outlined,
+                size: 18,
+                color: AppColors.warning,
+              ),
+              Text(
+                l.pendingChangeRequest,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: theme.colorScheme.onSurface,
+                ),
+              ),
+              _Pill(label: stateLabel, color: AppColors.warning),
+            ],
+          ),
+          if (cr != null) ...[
+            const SizedBox(height: 10),
+            if (cr.previousTotal != null || cr.proposedTotal != null)
+              _InfoRow(
+                label: '${l.previousTotal} -> ${l.proposedTotal}',
+                value:
+                    '${_formatAmount(cr.previousTotal)} -> ${_formatAmount(cr.proposedTotal)}',
+                emphasized: true,
+              ),
+            if (cr.deltaAmount != null)
+              _InfoRow(
+                label: l.priceDelta,
+                value: _formatSignedAmount(cr.deltaAmount),
+              ),
+            if (cr.reason != null)
+              _InfoRow(label: l.changeReason, value: cr.reason!),
+            if (cr.expiresAt != null)
+              _InfoRow(
+                label: l.expiresAt,
+                value: _formatDateTime(cr.expiresAt),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 class _RoutePanel extends StatelessWidget {
   final AdminOrder order;
 
@@ -331,6 +439,25 @@ class _RoutePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (order.isPickup) {
+      return _Panel(
+        title: l.pickupLocation,
+        icon: Icons.storefront_outlined,
+        child: Column(
+          children: [
+            _AddressRow(
+              icon: Icons.storefront_outlined,
+              label: l.pickupAddress,
+              address: order.pickupAddress ?? order.restaurant?.address,
+              color: AppColors.info,
+            ),
+            const SizedBox(height: 12),
+            _InfoRow(label: l.fulfillment, value: l.inStorePickup),
+          ],
+        ),
+      );
+    }
+
     return _Panel(
       title: l.route,
       icon: Icons.route_outlined,
@@ -378,20 +505,24 @@ class _PeoplePanel extends StatelessWidget {
             const _SoftDivider(),
             _PersonRow(
               icon: Icons.storefront_outlined,
-              label: l.restaurant,
+              label: order.isGeneralMarket
+                  ? l.storeTypeGeneralMarket
+                  : l.restaurant,
               name: order.restaurant!.name.isEmpty
                   ? l.unknownRestaurant
                   : order.restaurant!.name,
               phone: order.restaurant!.phone,
             ),
           ],
-          const _SoftDivider(),
-          _PersonRow(
-            icon: Icons.local_shipping_outlined,
-            label: l.assignedDriver,
-            name: order.driver?.displayName ?? l.unassignedDriver,
-            phone: order.driver?.phone,
-          ),
+          if (!order.isPickup || order.driver != null) ...[
+            const _SoftDivider(),
+            _PersonRow(
+              icon: Icons.local_shipping_outlined,
+              label: l.assignedDriver,
+              name: order.driver?.displayName ?? l.unassignedDriver,
+              phone: order.driver?.phone,
+            ),
+          ],
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
@@ -486,7 +617,7 @@ class _InstructionsPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return _Panel(
-      title: l.deliveryInstructions,
+      title: order.isPickup ? l.pickupNotes : l.deliveryInstructions,
       icon: Icons.notes_outlined,
       child: Text(
         order.deliveryInstructions?.trim().isNotEmpty == true
@@ -512,6 +643,9 @@ class _PricingPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final giftCardBadgeColor = order.isFullGiftCard
+        ? AppColors.success
+        : AppColors.info;
     return _Panel(
       title: l.pricing,
       icon: Icons.payments_outlined,
@@ -521,15 +655,17 @@ class _PricingPanel extends StatelessWidget {
             label: l.subtotal,
             value: _formatAmount(order.subtotalAmount),
           ),
-          _InfoRow(
-            label: l.deliveryFee,
-            value: _formatAmount(order.deliveryFee),
-          ),
+          if (!order.isPickup || !_isZeroOrEmpty(order.deliveryFee))
+            _InfoRow(
+              label: l.deliveryFee,
+              value: _formatAmount(order.deliveryFee),
+            ),
           _InfoRow(
             label: l.discount,
             value: _formatAmount(order.discountAmount),
           ),
-          _InfoRow(label: l.tip, value: _formatAmount(order.tip)),
+          if (!order.isPickup || !_isZeroOrEmpty(order.tip))
+            _InfoRow(label: l.tip, value: _formatAmount(order.tip)),
           if (order.coupon != null)
             _InfoRow(label: l.coupon, value: order.coupon!.displayName),
           const _SoftDivider(),
@@ -544,6 +680,60 @@ class _PricingPanel extends StatelessWidget {
             value: _paymentLabel(order.paymentType, l),
           ),
           _InfoRow(label: l.status, value: order.isPaid ? l.paid : l.unpaid),
+          if (order.hasGiftCardApplied) ...[
+            Container(
+              key: const Key('gift-card-declaration'),
+              width: double.infinity,
+              margin: const EdgeInsets.only(top: 8, bottom: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: giftCardBadgeColor.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: giftCardBadgeColor.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.card_giftcard_rounded,
+                    size: 16,
+                    color: giftCardBadgeColor,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      order.isFullGiftCard
+                          ? l.paidInFullWithGiftCard
+                          : l.partialGiftCard,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: giftCardBadgeColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _InfoRow(
+              label: l.giftCardApplied,
+              value: _formatAmount(
+                '-${order.giftCardAmountApplied!.replaceFirst('-', '').trim()}',
+              ),
+            ),
+          ],
+          if (order.hasCardDue)
+            _InfoRow(
+              label: l.cardDue,
+              value: _formatAmount(order.cardAmountDue),
+            ),
+          if (order.hasCashDue)
+            _InfoRow(
+              label: l.cashDue,
+              value: _formatAmount(order.cashAmountDue),
+              emphasized: true,
+            ),
         ],
       ),
     );
@@ -567,12 +757,221 @@ class _DispatchPanel extends StatelessWidget {
             label: l.orderMode,
             value: order.isManual ? l.manual : l.automatic,
           ),
+          if (order.isPickup)
+            _InfoRow(label: l.fulfillment, value: l.inStorePickup),
+          if (!order.isPickup || order.dispatchStartedAt != null)
+            _InfoRow(
+              label: l.dispatchStarted,
+              value: _formatDateTime(order.dispatchStartedAt),
+            ),
           _InfoRow(
-            label: l.dispatchStarted,
-            value: _formatDateTime(order.dispatchStartedAt),
+            label: l.updatedAt,
+            value: _formatDateTime(order.updatedAt),
           ),
-          _InfoRow(label: l.updatedAt, value: _formatDateTime(order.updatedAt)),
         ],
+      ),
+    );
+  }
+}
+
+class _AttachmentsPanel extends StatelessWidget {
+  final AdminOrder order;
+
+  const _AttachmentsPanel({required this.order});
+
+  String _formatByteSize(int bytes) {
+    if (bytes <= 0) return '';
+    if (bytes < 1024) return '$bytes B';
+    final kb = bytes / 1024;
+    if (kb < 1024) return '${kb.toStringAsFixed(kb >= 10 ? 0 : 1)} KB';
+    final mb = kb / 1024;
+    return '${mb.toStringAsFixed(1)} MB';
+  }
+
+  Future<void> _showImagePreview(
+    BuildContext context,
+    AdminOrderAttachment att,
+  ) async {
+    final url = att.downloadUrl;
+    if (url == null) return;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        insetPadding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720, maxHeight: 620),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        att.fileName.isEmpty ? att.id : att.fileName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(dialogContext),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(height: 1),
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: InteractiveViewer(
+                    minScale: 0.5,
+                    maxScale: 4.0,
+                    child: Image.network(
+                      url,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) => const Center(
+                        child: Icon(
+                          Icons.broken_image_outlined,
+                          size: 48,
+                          color: AppColors.error,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return _Panel(
+      title: l.attachments,
+      icon: Icons.attach_file_rounded,
+      child: Column(
+        children: order.attachments
+            .map(
+              (att) {
+                final sizeLabel = _formatByteSize(att.byteSize);
+                final subtitle = [
+                  if (att.contentType.isNotEmpty) att.contentType,
+                  if (sizeLabel.isNotEmpty) sizeLabel,
+                ].join(' · ');
+                final showInlineImage =
+                    att.isImage &&
+                    att.downloadUrl != null &&
+                    att.downloadUrl!.trim().isNotEmpty;
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: theme.dividerColor),
+                  ),
+                  child: Row(
+                    children: [
+                      if (showInlineImage)
+                        InkWell(
+                          key: Key('attachment-image-thumb-${att.id}'),
+                          onTap: () => _showImagePreview(context, att),
+                          borderRadius: BorderRadius.circular(6),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(6),
+                            child: Image.network(
+                              att.downloadUrl!,
+                              width: 48,
+                              height: 48,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => Container(
+                                width: 48,
+                                height: 48,
+                                color: AppColors.primary.withValues(alpha: 0.08),
+                                child: const Icon(
+                                  Icons.image_outlined,
+                                  size: 20,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      else
+                        Icon(
+                          att.isImage
+                              ? Icons.image_outlined
+                              : (att.isPdf
+                                  ? Icons.picture_as_pdf_outlined
+                                  : Icons.insert_drive_file_outlined),
+                          size: 18,
+                          color: AppColors.primary,
+                        ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              att.fileName.isEmpty ? att.id : att.fileName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (subtitle.isNotEmpty)
+                              Text(
+                                subtitle,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.55,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (att.downloadUrl != null)
+                        IconButton(
+                          tooltip: att.isPdf ? l.openPdf : l.openAttachment,
+                          onPressed: () async {
+                            final uri = Uri.tryParse(att.downloadUrl!);
+                            final opened = uri != null &&
+                                await launchUrl(
+                                  uri,
+                                  mode: LaunchMode.externalApplication,
+                                );
+                            if (!opened && context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    att.isPdf
+                                        ? l.failedToOpenPdf
+                                        : l.failedToOpenAttachment,
+                                  ),
+                                  backgroundColor: AppColors.error,
+                                ),
+                              );
+                            }
+                          },
+                          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            )
+            .toList(growable: false),
       ),
     );
   }
@@ -629,7 +1028,7 @@ class _HistoryPanel extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _statusLabel(entry.status, l),
+                        _statusLabel(entry.status, l, isPickup: order.isPickup),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -647,6 +1046,173 @@ class _HistoryPanel extends StatelessWidget {
             ),
           );
         }).toList(),
+      ),
+    );
+  }
+}
+
+class _ChangeRequestHistoryPanel extends StatelessWidget {
+  final AdminOrder order;
+
+  const _ChangeRequestHistoryPanel({required this.order});
+
+  String _formatItems(List<AdminOrderChangeItemSnapshot> items) {
+    return items.map((item) => '${item.quantity}x ${item.name}').join(', ');
+  }
+
+  ({String label, Color color}) _badgeFor(
+    AdminOrderChangeRequest entry,
+    AppLocalizations l,
+  ) {
+    switch (entry.normalizedStatus) {
+      case 'APPLIED':
+        if (entry.appliedBySellerOverride) {
+          return (
+            label: l.changeRequestStatusSellerOverride,
+            color: AppColors.warning,
+          );
+        }
+        return (
+          label: l.changeRequestStatusAccepted,
+          color: AppColors.success,
+        );
+      case 'DECLINED':
+        return (label: l.changeRequestStatusDeclined, color: AppColors.error);
+      case 'CANCELLED':
+        return (
+          label: l.changeRequestStatusCancelled,
+          color: AppColors.warning,
+        );
+      case 'EXPIRED':
+        return (label: l.changeRequestStatusExpired, color: AppColors.error);
+      case 'PAYMENT_REQUIRED':
+        return (label: l.awaitingCustomerPayment, color: AppColors.warning);
+      default:
+        return (label: l.awaitingCustomerApproval, color: AppColors.warning);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l = AppLocalizations.of(context);
+    final entries = order.resolvedChangeRequests;
+
+    return _Panel(
+      title: l.changeRequestHistory,
+      icon: Icons.edit_calendar_outlined,
+      child: Column(
+        key: const Key('admin-change-request-history-panel'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < entries.length; i++) ...[
+            if (i > 0) Divider(height: 22, color: theme.dividerColor),
+            Builder(
+              builder: (context) {
+                final entry = entries[i];
+                final badge = _badgeFor(entry, l);
+                final timestamp =
+                    entry.appliedAt ?? entry.decidedAt ?? entry.createdAt;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        _Pill(label: badge.label, color: badge.color),
+                        if (timestamp != null)
+                          _MutedLine(text: _formatDateTime(timestamp)),
+                      ],
+                    ),
+                    if (entry.previousTotal != null ||
+                        entry.proposedTotal != null) ...[
+                      const SizedBox(height: 8),
+                      _InfoRow(
+                        label: '${l.previousTotal} -> ${l.proposedTotal}',
+                        value:
+                            '${_formatAmount(entry.previousTotal)} -> ${_formatAmount(entry.proposedTotal)}',
+                        emphasized: true,
+                      ),
+                    ],
+                    if (entry.deltaAmount != null)
+                      _InfoRow(
+                        label: l.priceDelta,
+                        value: _formatSignedAmount(entry.deltaAmount),
+                      ),
+                    if (entry.requestedByName != null)
+                      _InfoRow(
+                        label: l.requestedBy,
+                        value: entry.requestedByName!,
+                      ),
+                    if (entry.decidedByName != null)
+                      _InfoRow(
+                        label: l.decidedBy,
+                        value: entry.decidedByName!,
+                      ),
+                    if (entry.reason != null)
+                      _InfoRow(label: l.changeReason, value: entry.reason!),
+                    if (entry.originalItems.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      _MutedLine(
+                        text:
+                            '${l.originalItems}: ${_formatItems(entry.originalItems)}',
+                      ),
+                    ],
+                    if (entry.proposedItems.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        '${l.proposedItems}: ${_formatItems(entry.proposedItems)}',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: theme.colorScheme.onSurface,
+                        ),
+                      ),
+                    ],
+                    if (entry.customerNote != null) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: AppColors.info.withValues(alpha: 0.08),
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusSmall),
+                          border: Border.all(
+                            color: AppColors.info.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l.customerNote,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.info,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              entry.customerNote!,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: theme.colorScheme.onSurface,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                );
+              },
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -1040,6 +1606,7 @@ Color _statusColor(String status) {
     case 'ACCEPTED':
     case 'ON_THE_WAY':
     case 'DELIVERED':
+    case 'RESTAURANT_DELIVERED':
       return AppColors.info;
     case 'COMPLETED':
       return AppColors.success;
@@ -1078,7 +1645,11 @@ String _typeLabel(String type, AppLocalizations l) {
   }
 }
 
-String _statusLabel(String status, AppLocalizations l) {
+String _statusLabel(
+  String status,
+  AppLocalizations l, {
+  bool isPickup = false,
+}) {
   switch (status) {
     case 'PENDING':
       return l.pending;
@@ -1091,7 +1662,9 @@ String _statusLabel(String status, AppLocalizations l) {
     case 'ON_THE_WAY':
       return l.onTheWay;
     case 'DELIVERED':
-      return l.delivered;
+      return isPickup ? l.pickedUp : l.delivered;
+    case 'RESTAURANT_DELIVERED':
+      return isPickup ? l.readyForPickup : l.restaurantDelivered;
     case 'COMPLETED':
       return l.completed;
     case 'REJECTED':
@@ -1118,9 +1691,33 @@ String _paymentLabel(String paymentType, AppLocalizations l) {
   }
 }
 
+bool _isZeroOrEmpty(String? raw) {
+  if (raw == null || raw.trim().isEmpty) return true;
+  final parsed = double.tryParse(raw.trim());
+  return parsed == null || parsed.abs() < 0.005;
+}
+
 String _formatAmount(String? amount) {
-  if (amount == null || amount.trim().isEmpty) return '-';
-  return amount;
+  if (amount == null) return '-';
+  final trimmed = amount.trim();
+  if (trimmed.isEmpty) return '-';
+  if (trimmed.startsWith('€')) return trimmed;
+  if (trimmed.startsWith('-')) {
+    final rest = trimmed.substring(1).trim();
+    return rest.startsWith('€') ? '-$rest' : '-€$rest';
+  }
+  return '€$trimmed';
+}
+
+String _formatSignedAmount(String? amount) {
+  if (amount == null) return '-';
+  final trimmed = amount.trim();
+  if (trimmed.isEmpty) return '-';
+  if (trimmed.startsWith('-')) return _formatAmount(trimmed);
+  if (trimmed.startsWith('+')) return '+${_formatAmount(trimmed.substring(1))}';
+  final parsed = double.tryParse(trimmed);
+  if (parsed != null && parsed > 0) return '+${_formatAmount(trimmed)}';
+  return _formatAmount(trimmed);
 }
 
 String _formatDateTime(DateTime? date) {

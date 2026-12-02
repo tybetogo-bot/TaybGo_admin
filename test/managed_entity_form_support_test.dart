@@ -119,4 +119,27 @@ void main() {
     expect(ManagedEntityValidation.isHttpUrl('file:///tmp/id.pdf'), isFalse);
     expect(ManagedEntityValidation.isHttpUrl('not-a-url'), isFalse);
   });
+
+  test('common validation requires email and validates email format', () {
+    final missingErrors = ManagedEntityValidation.validateCommon(
+      name: 'Alex Driver',
+      phone: '+32 470 00 00 00',
+      email: '   ',
+      label: 'home',
+      latitude: '50.850346',
+      longitude: '4.351721',
+      fullAddress: 'Central Brussels',
+      city: 'Brussels',
+      country: 'Belgium',
+      requiredMessage: 'required',
+      invalidPhoneMessage: 'phone',
+      invalidEmailMessage: 'email',
+      invalidLatitudeMessage: 'latitude',
+      invalidLongitudeMessage: 'longitude',
+    );
+    expect(missingErrors['user.email'], 'required');
+    expect(ManagedEntityValidation.isValidEmail(''), isFalse);
+    expect(ManagedEntityValidation.isValidEmail('bad-email'), isFalse);
+    expect(ManagedEntityValidation.isValidEmail('owner@market.example'), isTrue);
+  });
 }

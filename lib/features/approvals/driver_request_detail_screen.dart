@@ -198,8 +198,42 @@ class _DriverRequestDetailScreenState extends State<DriverRequestDetailScreen> {
                     l.phone,
                     contactPhone.isNotEmpty ? contactPhone : l.notProvided,
                   ),
-                  if (profile.email != null)
-                    _buildDetailRow(context, l.email, profile.email!),
+                  if ((profile.email ?? '').trim().isNotEmpty)
+                    _buildDetailRow(context, l.email, profile.email!.trim())
+                  else ...[
+                    const SizedBox(height: 8),
+                    Container(
+                      key: const Key('missing-driver-email-warning'),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: AppColors.warning.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radiusSmall,
+                        ),
+                        border: Border.all(
+                          color: AppColors.warning.withValues(alpha: 0.4),
+                        ),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.warning_amber_rounded,
+                            size: 16,
+                            color: AppColors.warning,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              l.missingDriverEmailWarning,
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(color: AppColors.warning),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ],
               ),
               if (profile.hasVehicleDetails) ...[

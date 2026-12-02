@@ -62,7 +62,7 @@ void main() {
 
     expect(posts, 0);
     expect(find.text('Select Driver or Restaurant.'), findsOneWidget);
-    expect(find.text('This field is required.'), findsNWidgets(3));
+    expect(find.text('This field is required.'), findsNWidgets(4));
   });
 
   testWidgets('shows compact driver and restaurant choices on mobile', (
@@ -105,6 +105,10 @@ void main() {
     await tester.tap(find.byKey(const Key('add-user-role-driver')));
     await tester.enterText(_textFieldInside('add-user-name'), 'Alex Driver');
     await tester.enterText(_textFieldInside('add-user-phone'), '+32470000001');
+    await tester.enterText(
+      _textFieldInside('add-user-email'),
+      'alex.driver@example.com',
+    );
     await tester.ensureVisible(find.byKey(const Key('generate-password')));
     await tester.tap(find.byKey(const Key('generate-password')));
     await tester.ensureVisible(find.byKey(const Key('managed-form-submit')));
@@ -112,6 +116,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(posted?['role'], 'driver');
+    expect(posted?['email'], 'alex.driver@example.com');
   });
 
   testWidgets('restaurant selection sends the seller API role', (tester) async {
@@ -135,6 +140,10 @@ void main() {
     await tester.tap(find.byKey(const Key('add-user-role-restaurant')));
     await tester.enterText(_textFieldInside('add-user-name'), 'Green Table');
     await tester.enterText(_textFieldInside('add-user-phone'), '+32470000000');
+    await tester.enterText(
+      _textFieldInside('add-user-email'),
+      'owner@greentable.example',
+    );
     await tester.ensureVisible(find.byKey(const Key('generate-password')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('generate-password')));
@@ -148,6 +157,7 @@ void main() {
 
     expect(posted?['name'], 'Green Table');
     expect(posted?['phone'], '+32470000000');
+    expect(posted?['email'], 'owner@greentable.example');
     expect(posted?['role'], 'seller');
     expect((posted?['password'] as String).length, 16);
   });

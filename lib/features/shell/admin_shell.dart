@@ -221,6 +221,29 @@ class _Sidebar extends StatelessWidget {
             );
           }),
 
+          const SizedBox(height: 8),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: expanded ? 16 : 12),
+            child: Divider(color: theme.dividerColor, height: 1),
+          ),
+          const SizedBox(height: 8),
+          _SidebarItem(
+            key: const Key('sidebar-monthly-exports'),
+            icon: Icons.picture_as_pdf_outlined,
+            label: l.monthlyPdfExports,
+            selected: false,
+            expanded: expanded,
+            onTap: () => context.push('/exports'),
+          ),
+          _SidebarItem(
+            key: const Key('sidebar-gift-cards'),
+            icon: Icons.card_giftcard_outlined,
+            label: l.giftCards,
+            selected: false,
+            expanded: expanded,
+            onTap: () => context.push('/gift-cards'),
+          ),
+
           const Spacer(),
           const SizedBox(height: 8),
         ],
@@ -237,6 +260,7 @@ class _SidebarItem extends StatefulWidget {
   final int? badge;
   final VoidCallback onTap;
   const _SidebarItem({
+    super.key,
     required this.icon,
     required this.label,
     required this.selected,

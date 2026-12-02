@@ -2,6 +2,20 @@
 
 All notable TaybGo Admin changes are documented here.
 
+## 1.0.13+14 — 2026-12-02
+
+### Store types, exports & gift cards
+
+- Added General Market & Restaurant `store_type`, `min_order_amount`, and server-side store-type and fulfillment filters across Restaurants and Orders.
+- Added Monthly Store PDF Exports workspace (`/exports`) with searchable store pickers, manual generation, and signed PDF download/link refresh.
+- Added Digital Gift Cards console (`/gift-cards`) to list, issue with one-time code reveal, adjust balances with ledger timestamps/expiry, and void cards.
+
+### Orders, notifications & partner safety
+
+- Added pickup vs. delivery indicators, Wallet/Gift Card + Cash split breakdown, inline signed attachment previews, and full `latest_change_request` + `change_request_history` Seller cash-override audit history on Order Detail.
+- Extended Admin notification deep-linking across support tickets, orders, driver/restaurant approvals and profiles, and promotions while keeping unknown notification types on `/notifications`.
+- Added missing owner and driver email warning banners on Restaurant Detail, Driver Profile, and Driver Request Detail screens, plus 5-locale translation parity across English, Arabic (RTL), Dutch, French, and German.
+
 ## 1.0.12+13 — 2026-10-15
 
 ### Promotions

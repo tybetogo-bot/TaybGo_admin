@@ -239,12 +239,14 @@ void main() {
 
     await _enter(tester, 'driver-name', 'Alex Driver');
     await _enter(tester, 'driver-phone', '470000000');
+    await _enter(tester, 'driver-email', 'alex.driver@example.com');
     await _selectTestAddress(tester);
     await _uploadRequiredDriverDocuments(tester);
     await tester.tap(find.byKey(const Key('managed-form-submit')));
     await tester.pumpAndSettle();
 
     expect(posted?['user']['name'], 'Alex Driver');
+    expect(posted?['user']['email'], 'alex.driver@example.com');
     expect(posted?['profile']['status'], 'APPROVED');
     expect(posted?['profile']['vehicle_type'], 'BIKE');
     expect(posted?['profile']['accepts_taxi'], isFalse);
@@ -307,8 +309,19 @@ void main() {
       ),
       client: MockClient((request) async {
         if (request.url.path == '/api/admin/restaurants/') {
-          posted = jsonDecode(request.body) as Map<String, dynamic>;
-          return http.Response(jsonEncode({'id': 21}), 201);
+          if (request.method == 'POST') {
+            posted = jsonDecode(request.body) as Map<String, dynamic>;
+            return http.Response(jsonEncode({'id': 21}), 201);
+          }
+          return http.Response(
+            jsonEncode({
+              'count': 0,
+              'next': null,
+              'previous': null,
+              'results': [],
+            }),
+            200,
+          );
         }
         return http.Response(jsonEncode(_emptyHome()), 200);
       }),
@@ -316,6 +329,7 @@ void main() {
 
     await _enter(tester, 'restaurant-owner-name', 'Sam Owner');
     await _enter(tester, 'restaurant-owner-phone', '471111111');
+    await _enter(tester, 'restaurant-owner-email', 'sam@greentable.example');
     await _enter(tester, 'restaurant-name', 'Green Table');
     await _enter(tester, 'restaurant-phone', '20000000');
     await _selectTestAddress(tester);
@@ -325,6 +339,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(posted?['user']['name'], 'Sam Owner');
+    expect(posted?['user']['email'], 'sam@greentable.example');
     expect(posted?['restaurant']['name'], 'Green Table');
     expect(posted?['restaurant']['status'], 'ACTIVE');
     expect(posted?['restaurant']['delivery_enabled'], isTrue);
@@ -364,6 +379,7 @@ void main() {
 
     await _enter(tester, 'driver-name', 'Alex Driver');
     await _enter(tester, 'driver-phone', '470000000');
+    await _enter(tester, 'driver-email', 'alex.driver@example.com');
     await _selectTestAddress(tester);
     await _uploadRequiredDriverDocuments(tester);
     await tester.tap(find.byKey(const Key('managed-form-submit')));

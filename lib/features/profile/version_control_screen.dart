@@ -84,6 +84,14 @@ class VersionControlScreen extends StatelessWidget {
 
   List<String> _notesFor(AppRelease release, AppLocalizations l) {
     return switch (release.label) {
+      '1.0.13+14' => [
+        l.release1013Change1,
+        l.release1013Change2,
+        l.release1013Change3,
+        l.release1013Change4,
+        l.release1013Change5,
+        l.release1013Change6,
+      ],
       '1.0.12+13' => [
         l.release1012Change1,
         l.release1012Change2,
